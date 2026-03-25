@@ -1,4 +1,4 @@
-package taller6;
+
 
 /*
 javac -d bin src/taller6/*.java
