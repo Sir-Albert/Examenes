@@ -1,10 +1,13 @@
 source = $(wildcard src/*.java) 
+JAVAPATH = C:\Program Files\Java\jdk-21\bin
+JAVAC = $(JAVAPATH)\javac.exe
+JAVA = $(JAVAPATH)\java.exe
 
 build :
-	javac -d bin $(source)
+	$(JAVAC) -d bin $(source)
 	@echo "Compilo Exitosamente!!!"
 run:
-	java -cp bin Main
+	$(JAVA) -cp bin Main
 push:
 	git status
 	git add .
