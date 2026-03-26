@@ -11,13 +11,25 @@ public class Main
 {
     public static void main(String []args)
     {   
-		Thread server = new Thread( new Server(10000) );
-		Thread cliente = new Thread( new Cliente("SirAlbert","127.0.0.1",10000) );
-		
-		server.start();
-		try{Thread.sleep(3000);}catch(Exception e){};
-		cliente.start();
-    }
+		Thread mainThread = null;
+		if(args.length<1)
+			return;
+		if(args[0].equals("Server"))	
+			mainThread = new Thread( new Server(10000) );			
+		else if(args[0].equals("Cliente"))
+			mainThread = new Thread( new Cliente("1229948","127.0.0.1",10000) );
+		if(mainThread == null)
+			return;
+		mainThread.start();
+		try
+		{
+			mainThread.join();
+		}
+		catch(InterruptedException error)
+		{
+			error.printStackTrace();
+		}
+	}
 }
 
 

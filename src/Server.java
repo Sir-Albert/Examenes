@@ -19,12 +19,11 @@ public class Server implements Runnable
     private static List<ClientHandler> clientes = new ArrayList<>();
     private ServerSocket s_socket;
     private int port;
-	private static TreeMap<String,String> alumnos = new TreeMap<String,String>();
-    
+	
     public Server(int port)
     {
         this.port = port;
-		alumnos.put("1229948", "BETANCOURT JUAREZ EDGAR ALBERTO");
+	
 
     }
     
@@ -44,7 +43,7 @@ public class Server implements Runnable
                 Socket clientSocket = s_socket.accept();
 				clientSocket.setKeepAlive(false);
 				//CREAR MANEJADOR DE CLIENTE
-				tmp = new ClientHandler(clientSocket,clientes,alumnos);	
+				tmp = new ClientHandler(clientSocket,clientes);	
 				//AGREGARLO A LA LISTA DE CLIENTES CONECTADOS
                 clientes.add(tmp);
                 System.out.println("Nuevo cliente conectado: " + clientSocket);

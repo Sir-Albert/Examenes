@@ -13,17 +13,15 @@ import java.util.*;
 public class ClientHandler implements Runnable
 { 
     private List<ClientHandler> clientes;
-	private TreeMap<String,String> alumnos;
     private Socket socket;
-	private String username;
+	private String matricula;
     private BufferedReader in;
 
-    public ClientHandler(Socket socket,List<ClientHandler> clientes,TreeMap<String,String> alumnos) 
+    public ClientHandler(Socket socket,List<ClientHandler> clientes) 
     {
-		this.alumnos = alumnos;
         this.clientes = clientes;
         this.socket = socket;
-        this.username = "";
+        this.matricula = "";
         try 
         {
             //SE CREA UN BUFFER PARA LA RECEPCION DE MENSAJES DEL SERVIDOR
@@ -37,35 +35,31 @@ public class ClientHandler implements Runnable
 
     public void run() 
     {
-        String message;
+        String message,response;
         try 
         {
             //ESPERA PARA RECEPCION DE MENSAJES
             while (socket.isConnected() && (message = in.readLine()) != null) 
             {
-                System.out.println("Mensaje recibido: " + message);
-                if(message.startsWith("username:"))
+				response = null;
+				if( message.startsWith("AUTH,"))
+				{					
+					System.out.println(message);
+					response = "AUTH recibido";
+					sendMessage(socket,response);	
+				}				
+                else if(message.startsWith("GET,"))
                 {
-                    String tmp = message.replace("username:","");
-                    username = tmp;
+					System.out.println(message);
+					response = GetHandler.procesar(this,message);
+					sendMessage(socket,response);	
                 }
-				else if(message.startsWith("matricula:"))
+				else if(message.startsWith("POST,"))
 				{
-					String []param = message.split(":");
-					if(param.length >= 2)
-					{
-						String nombre = alumnos.get(param[1]);
-						if(nombre!=null)
-						{
-							PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-							//ENVIAR MENSAJE
-							out.println("[SERVIDOR]: Tu nombre es "+nombre);
-							
-						}
-					}
+					System.out.println(message);
+					response = PostHandler.procesar(this,message);
+					sendMessage(socket,response);					
 				}
-                else //DISTRIBUCION DE MENSAJES PARA LOS DEMAS CLIENTES
-                    distribuirMensaje(socket, message);
             }
         } 
         catch (IOException e){
@@ -75,27 +69,19 @@ public class ClientHandler implements Runnable
         }
     }
 
-    private void distribuirMensaje(Socket sender, String message) 
+    private void sendMessage(Socket sender, String response) 
     {
-        Socket socket;
-        for (ClientHandler client : clientes) 
-        {
-            socket = client.get_Socket();
-            if (socket != sender || true) 
-            {
-                try 
-                {
-                    //SE CREA UN BUFFER PARA TRANSMISION DE MENSAJES PARA CADA CLIENTE
-                    PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-                    //ENVIAR MENSAJE
-                    out.println("["+username+"]: "+message);
-                } 
-                catch (IOException e) 
-                {
-                    e.printStackTrace();
-                }
-            }
-        }
+		try 
+		{
+			//SE CREA UN BUFFER PARA TRANSMISION DE MENSAJES PARA CADA CLIENTE
+			PrintWriter out = new PrintWriter(sender.getOutputStream(), true);
+			//ENVIAR MENSAJE
+			out.println(response);
+		} 
+		catch (IOException e) 
+		{
+			e.printStackTrace();
+		}         
     }
 	
 	public Socket get_Socket()
@@ -103,9 +89,9 @@ public class ClientHandler implements Runnable
 		return socket;
 	}
 	
-	public String get_username()
+	public String get_matricula()
 	{
-		return new String(username);
+		return new String(matricula);
 	}
 }
 
