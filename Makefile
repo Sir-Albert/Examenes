@@ -1,17 +1,18 @@
 sourceGET = $(wildcard src/get/*.java)
 sourcePOST = $(wildcard src/post/*.java)
-source = $(wildcard src/*.java) $(sourceGET) $(sourcePOST)
+source =  $(sourceGET) $(sourcePOST) $(wildcard src/*.java)
 JAVAPATH = C:\Program Files\Java\jdk-21\bin
 JAVAC = $(JAVAPATH)\javac.exe
 JAVA = $(JAVAPATH)\java.exe
-
+LIB = -cp lib/gson-2.13.1.jar
+LIBR = -cp lib/gson-2.13.1.jar;bin
 build :
-	$(JAVAC) -d bin $(source)
+	$(JAVAC) $(LIB) -d bin $(source)
 	@echo "Compilo Exitosamente!!!"
 run-server:
-	$(JAVA) -cp bin Main Server	
+	$(JAVA)" $(LIBR) Main Server	
 run-cliente:
-	$(JAVA) -cp bin Main Cliente
+	$(JAVA) $(LIBR) Main Cliente
 push:
 	git status
 	git add .

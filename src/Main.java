@@ -6,11 +6,16 @@ java -cp bin taller6.Main
 */
 
 import java.util.*;
+import get.*;
+import post.*;
 
 public class Main
 {
     public static void main(String []args)
     {   
+		ExamDTO exa = new ExamDTO("ExamenA.json");
+		System.out.printf("%s",exa);	
+	
 		Thread mainThread = null;
 		if(args.length<1)
 			return;

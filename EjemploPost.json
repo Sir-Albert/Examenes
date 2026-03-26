@@ -1,0 +1,21 @@
+{
+  "examId": 1,
+  "studentId": 456,
+  "answers": [
+    {
+      "questionId": 101,
+      "selectedOptionId": 1002,
+      "textResponse": null
+    },
+    {
+      "questionId": 102,
+      "selectedOptionId": 2002,
+      "textResponse": null
+    },
+    {
+      "questionId": 103,
+      "selectedOptionId": null,
+      "textResponse": "No se :("
+    }	
+  ]
+}
