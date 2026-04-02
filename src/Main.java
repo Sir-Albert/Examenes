@@ -8,13 +8,37 @@ java -cp bin taller6.Main
 import java.util.*;
 import get.*;
 import post.*;
+import ui.*;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import javax.swing.event.*;
 
 public class Main
 {
     public static void main(String []args)
     {   
+		
+	
 		ExamDTO exa = new ExamDTO("ExamenA.json");
 		System.out.printf("%s",exa);	
+		try
+        {         
+            //CARGAR INTERFAZ DE SISTEMA
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            //REVERTIR
+            //UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+        }
+        catch(Exception error)
+        {
+            System.out.println(error);
+        }       
+	
+		SwingUtilities.invokeLater( () ->		
+		{
+			App app = new App(exa.getTitle(),exa);
+			
+		});
 	
 		Thread mainThread = null;
 		if(args.length<1)
