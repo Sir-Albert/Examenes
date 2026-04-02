@@ -2,10 +2,11 @@ package ui;
 
 import get.*;
 import java.util.List;
-import java.awt.*;
 import java.awt.event.*;
-import javax.swing.*;
 import javax.swing.event.*;
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.border.Border;
 
 public class UIQuestion extends JPanel implements ActionListener, FocusListener
 {
@@ -24,8 +25,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 
         // Configuración base de GridBagConstraints
         gbc.insets = new Insets(10, 10, 10, 10); // Márgenes
-        fontTitle = new Font("Nuevo", Font.BOLD, 18);
-        fontOptions = new Font("Nuevo", Font.PLAIN, 16);
+        fontTitle = new Font("Nuevo", Font.BOLD, 24);
+        fontOptions = new Font("Nuevo", Font.PLAIN, 18);
         
         // ==========================================
         // 1. TEXTO DE LA PREGUNTA (Común para ambas)
@@ -39,6 +40,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 
         // Usamos etiquetas HTML para que el texto haga salto de línea si es muy largo
         question_text = new JLabel("<html>" + questionDTO.getText() + "</html>");
+		question_text.setBackground(Color.GRAY);
+		question_text.setOpaque(true);
         question_text.setFont(fontTitle);
         add(question_text, gbc);
         
@@ -102,3 +105,5 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     
     public void focusLost(FocusEvent e) {}
 }
+
+

@@ -19,6 +19,7 @@ public class ExamDTO
 
     // Constructores, Getters y Setters
 	public ExamDTO(){	}
+	
     public ExamDTO(String filename)
 	{
 		setFilename(filename);

@@ -2,6 +2,7 @@ package ui;
 
 import get.*;
 import java.util.List;
+import java.util.ArrayList;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -15,10 +16,12 @@ public class App extends JFrame implements WindowListener
     private JPanel panelCentral;   
     private JPanel contenedorBase; 
     private ExamDTO examdto;
+	private List<UIQuestion> uiquestions;
     
     public App(String label, ExamDTO examdto)
     {
         super(label);  
+		setBackground(Color.WHITE);
         setSize(640,600);
         setMinimumSize(new Dimension(640,480));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
@@ -26,7 +29,7 @@ public class App extends JFrame implements WindowListener
         
         this.examdto = examdto;
         List<QuestionDTO> questions = examdto.getQuestions();
-        
+		
         contenedorBase = new JPanel(new BorderLayout());
         setContentPane(contenedorBase);
         
@@ -34,7 +37,7 @@ public class App extends JFrame implements WindowListener
         // 2. CREACIÓN DE LA BARRA SUPERIOR (Con Padding)
         // ==========================================
         JPanel panelSuperior = new JPanel(new BorderLayout());
-        
+        panelSuperior.setBackground( new Color(0,114,62));
         // AGREGAMOS EL PADDING: (Arriba, Izquierda, Abajo, Derecha)
         // Esto crea un margen interno de 10 pixeles en todos los lados.
         panelSuperior.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -44,7 +47,28 @@ public class App extends JFrame implements WindowListener
         
         JButton btnGuardar = new JButton("Guardar");
         JButton btnEnviar = new JButton("Enviar");
-        
+		
+		btnGuardar.setFont(new Font("Arial", Font.BOLD, 20));
+		btnGuardar.setBackground(new Color(223,151,23)); 
+		btnGuardar.setOpaque(true);           // Required on some Look-and-Feels
+		btnGuardar.setBorderPainted(false); 
+		btnGuardar.addMouseListener(new java.awt.event.MouseAdapter() {
+			public void mousePressed(java.awt.event.MouseEvent evt) {
+				btnGuardar.setBackground(new Color(223,147,17)); // Color while clicked
+			}
+			public void mouseEntered(java.awt.event.MouseEvent evt) {
+				btnGuardar.setBackground(new Color(223,178,104)); 
+			}
+			public void mouseExited(java.awt.event.MouseEvent evt) {
+				btnGuardar.setBackground(new Color(223,151,23)); 
+			}
+			public void mouseReleased(java.awt.event.MouseEvent evt) {
+				btnGuardar.setBackground(new Color(223,151,23)); // Revert to unclicked color
+			}
+		});
+		//btnGuardar.setOpaque(true);           // Required on some Look-and-Feels
+		//btnGuardar.setBorderPainted(false);
+		
         panelSuperior.add(btnGuardar, BorderLayout.WEST); 
         panelSuperior.add(btnEnviar, BorderLayout.EAST);  
         
@@ -56,8 +80,8 @@ public class App extends JFrame implements WindowListener
         panelCentral = new JPanel(new GridBagLayout());
         contenedorBase.add(panelCentral, BorderLayout.CENTER); 
         
-        panelIzquierdo = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5)); 
-        
+        panelIzquierdo = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));         
+        uiquestions = new ArrayList<UIQuestion>();
         for (int i = 0; i < questions.size(); i++) {
             JButton btnPregunta = new JButton(String.valueOf(i + 1));
             btnPregunta.setMargin(new Insets(2, 6, 2, 6)); 
@@ -70,6 +94,7 @@ public class App extends JFrame implements WindowListener
                 }
             });
             panelIzquierdo.add(btnPregunta);
+			uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(index)));
         }
         
         JScrollPane scrollIzquierdo = new JScrollPane(panelIzquierdo);
@@ -97,7 +122,7 @@ public class App extends JFrame implements WindowListener
             panelCentral.remove(panelPrincipal);
         }
         
-        panelPrincipal = new UIQuestion(this, examdto.getQuestions().get(index));
+        panelPrincipal = uiquestions.get(index);
         panelPrincipal.setPreferredSize(new Dimension(0, 0));
         
         GridBagConstraints gbcDerecho = new GridBagConstraints();
