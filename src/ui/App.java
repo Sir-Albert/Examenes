@@ -21,7 +21,6 @@ public class App extends JFrame implements WindowListener
     public App(String label, ExamDTO examdto)
     {
         super(label);  
-		setBackground(Color.WHITE);
         setSize(640,600);
         setMinimumSize(new Dimension(640,480));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
@@ -30,7 +29,7 @@ public class App extends JFrame implements WindowListener
         this.examdto = examdto;
         List<QuestionDTO> questions = examdto.getQuestions();
 		
-        contenedorBase = new JPanel(new BorderLayout());
+        contenedorBase = new JPanel(new BorderLayout());		
         setContentPane(contenedorBase);
         
         // ==========================================
@@ -45,27 +44,10 @@ public class App extends JFrame implements WindowListener
         // NOTA: Eliminamos 'setPreferredSize(new Dimension(0, 30))'. 
         // Ahora la altura se ajustará sola perfectamente abrazando a los botones.
         
-        JButton btnGuardar = new JButton("Guardar");
-        JButton btnEnviar = new JButton("Enviar");
+        JButton btnGuardar = new CustomButton("Guardar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
+        JButton btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
 		
-		btnGuardar.setFont(new Font("Arial", Font.BOLD, 20));
-		btnGuardar.setBackground(new Color(223,151,23)); 
-		btnGuardar.setOpaque(true);           // Required on some Look-and-Feels
-		btnGuardar.setBorderPainted(false); 
-		btnGuardar.addMouseListener(new java.awt.event.MouseAdapter() {
-			public void mousePressed(java.awt.event.MouseEvent evt) {
-				btnGuardar.setBackground(new Color(223,147,17)); // Color while clicked
-			}
-			public void mouseEntered(java.awt.event.MouseEvent evt) {
-				btnGuardar.setBackground(new Color(223,178,104)); 
-			}
-			public void mouseExited(java.awt.event.MouseEvent evt) {
-				btnGuardar.setBackground(new Color(223,151,23)); 
-			}
-			public void mouseReleased(java.awt.event.MouseEvent evt) {
-				btnGuardar.setBackground(new Color(223,151,23)); // Revert to unclicked color
-			}
-		});
+	
 		//btnGuardar.setOpaque(true);           // Required on some Look-and-Feels
 		//btnGuardar.setBorderPainted(false);
 		
@@ -75,14 +57,16 @@ public class App extends JFrame implements WindowListener
         contenedorBase.add(panelSuperior, BorderLayout.NORTH);
         
         // ==========================================
-        // 3. CREACIÓN DEL PANEL CENTRAL (20% / 80%)
+        // 3. CREACIÓN DEL PANEL CENTRAL (15% / 85%)
         // ==========================================
         panelCentral = new JPanel(new GridBagLayout());
         contenedorBase.add(panelCentral, BorderLayout.CENTER); 
         
         panelIzquierdo = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));         
         uiquestions = new ArrayList<UIQuestion>();
-        for (int i = 0; i < questions.size(); i++) {
+		
+        for (int i = 0; i < questions.size(); i++) {	
+			uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
             JButton btnPregunta = new JButton(String.valueOf(i + 1));
             btnPregunta.setMargin(new Insets(2, 6, 2, 6)); 
             
@@ -93,8 +77,9 @@ public class App extends JFrame implements WindowListener
                     setQuestion(index); 
                 }
             });
+			
+			uiquestions.get(index).setButton(btnPregunta);
             panelIzquierdo.add(btnPregunta);
-			uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(index)));
         }
         
         JScrollPane scrollIzquierdo = new JScrollPane(panelIzquierdo);
@@ -106,7 +91,7 @@ public class App extends JFrame implements WindowListener
         gbcIzquierdo.weighty = 1.0; 
         gbcIzquierdo.gridx = 0; 
         gbcIzquierdo.gridy = 0; 
-        gbcIzquierdo.weightx = 0.2; 
+        gbcIzquierdo.weightx = 0.15; 
         gbcIzquierdo.insets = new Insets(10, 10, 10, 5); 
         
         panelCentral.add(scrollIzquierdo, gbcIzquierdo);
@@ -130,7 +115,7 @@ public class App extends JFrame implements WindowListener
         gbcDerecho.weighty = 1.0; 
         gbcDerecho.gridx = 1; 
         gbcDerecho.gridy = 0; 
-        gbcDerecho.weightx = 0.8; 
+        gbcDerecho.weightx = 0.85; 
         gbcDerecho.insets = new Insets(10, 5, 10, 10); 
         
         panelCentral.add(panelPrincipal, gbcDerecho);
