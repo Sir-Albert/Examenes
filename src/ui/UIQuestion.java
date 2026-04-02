@@ -96,14 +96,10 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 							rb.setBackground(UIManager.getColor("RadioButton.background")); 
 						}	
 						public void mouseEntered(java.awt.event.MouseEvent evt) {
-							rb.setBackground(new Color(226,226,226)); 
+							rb.setBackground(new Color(230,230,230)); 
 						}	
-					});
+					});				
 					
-					
-					
-					//rb.setIcon(new MyCircleIcon(50));
-                    
                     buttonGroup.add(rb); // Añadir al grupo lógico
                     add(rb, gbc);        // Añadir a la interfaz visual
                     
