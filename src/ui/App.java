@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder; // <-- Opcional importarlo explícitamente, pero viene en javax.swing.*
+import javax.swing.border.EmptyBorder;
 import javax.swing.event.*;
 
 public class App extends JFrame implements WindowListener
@@ -16,7 +16,7 @@ public class App extends JFrame implements WindowListener
     private JPanel panelCentral;   
     private JPanel contenedorBase; 
     private ExamDTO examdto;
-	private List<UIQuestion> uiquestions;
+    private List<UIQuestion> uiquestions;
     
     public App(String label, ExamDTO examdto)
     {
@@ -28,8 +28,8 @@ public class App extends JFrame implements WindowListener
         
         this.examdto = examdto;
         List<QuestionDTO> questions = examdto.getQuestions();
-		
-        contenedorBase = new JPanel(new BorderLayout());		
+        
+        contenedorBase = new JPanel(new BorderLayout());        
         setContentPane(contenedorBase);
         
         // ==========================================
@@ -37,20 +37,12 @@ public class App extends JFrame implements WindowListener
         // ==========================================
         JPanel panelSuperior = new JPanel(new BorderLayout());
         panelSuperior.setBackground( new Color(0,114,62));
-        // AGREGAMOS EL PADDING: (Arriba, Izquierda, Abajo, Derecha)
-        // Esto crea un margen interno de 10 pixeles en todos los lados.
         panelSuperior.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
-        // NOTA: Eliminamos 'setPreferredSize(new Dimension(0, 30))'. 
-        // Ahora la altura se ajustará sola perfectamente abrazando a los botones.
-        
+        // Asumo que tienes una clase CustomButton en tu proyecto
         JButton btnGuardar = new CustomButton("Guardar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         JButton btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
-		
-	
-		//btnGuardar.setOpaque(true);           // Required on some Look-and-Feels
-		//btnGuardar.setBorderPainted(false);
-		
+        
         panelSuperior.add(btnGuardar, BorderLayout.WEST); 
         panelSuperior.add(btnEnviar, BorderLayout.EAST);  
         
@@ -62,12 +54,21 @@ public class App extends JFrame implements WindowListener
         panelCentral = new JPanel(new GridBagLayout());
         contenedorBase.add(panelCentral, BorderLayout.CENTER); 
         
-        panelIzquierdo = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));         
+		panelIzquierdo = new JPanel(new WrapLayout(FlowLayout.LEFT, 5, 5));         
         uiquestions = new ArrayList<UIQuestion>();
-		
-        for (int i = 0; i < questions.size(); i++) {	
-			uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
-            JButton btnPregunta = new JButton(String.valueOf(i + 1));
+        
+        for (int i = 0; i < questions.size(); i++) 
+        {    
+            uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
+            
+            // ¡CAMBIO AQUÍ! Usamos CustomButton con LIGHT_GRAY por defecto
+            CustomButton btnPregunta = new CustomButton(
+                String.valueOf(i + 1), 
+                new Font("Arial", Font.BOLD, 14), 
+                Color.LIGHT_GRAY,           // Color Default
+                new Color(200, 200, 200),   // Color al pasar el ratón (gris un poco más oscuro)
+                Color.GRAY                  // Color al hacer clic
+            );
             btnPregunta.setMargin(new Insets(2, 6, 2, 6)); 
             
             final int index = i; 
@@ -77,11 +78,21 @@ public class App extends JFrame implements WindowListener
                     setQuestion(index); 
                 }
             });
-			
-			uiquestions.get(index).setButton(btnPregunta);
+            
+            uiquestions.get(index).setButton(btnPregunta);
             panelIzquierdo.add(btnPregunta);
         }
         
+        setupBotonesNavegacion();
+		
+		
+		
+        
+        // ¡NUEVO! Llamamos al método que configura la navegación una vez que uiquestions está lleno
+        setupBotonesNavegacion();
+        
+
+		// 2. ENVUÉLVELO EN EL SCROLLPANE NORMALMENTE Y APAGA EL SCROLL HORIZONTAL
         JScrollPane scrollIzquierdo = new JScrollPane(panelIzquierdo);
         scrollIzquierdo.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); 
         scrollIzquierdo.setPreferredSize(new Dimension(0, 0));
@@ -91,7 +102,7 @@ public class App extends JFrame implements WindowListener
         gbcIzquierdo.weighty = 1.0; 
         gbcIzquierdo.gridx = 0; 
         gbcIzquierdo.gridy = 0; 
-        gbcIzquierdo.weightx = 0.15; 
+        gbcIzquierdo.weightx = 0.15; // Mantiene estrictamente tu 15%
         gbcIzquierdo.insets = new Insets(10, 10, 10, 5); 
         
         panelCentral.add(scrollIzquierdo, gbcIzquierdo);
@@ -101,9 +112,53 @@ public class App extends JFrame implements WindowListener
         setVisible(true);
     }    
     
+    // ==========================================
+    // ¡NUEVO MÉTODO DE CONFIGURACIÓN!
+    // ==========================================
+    private void setupBotonesNavegacion() 
+	{
+        for (int i = 0; i < uiquestions.size(); i++) 
+		{
+            UIQuestion panelActual = uiquestions.get(i);
+            final int index = i; // Variable final para usar dentro de los ActionListeners
+            
+            // 1. Lógica del Botón "Anterior"
+            if (i == 0) 
+			{
+                //panelActual.getBtnAnterior().setVisible(false);
+				panelActual.getBtnAnterior().setEnabled(false);
+            } else {
+                panelActual.getBtnAnterior().addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        setQuestion(index - 1); // Retrocede a la pregunta anterior
+                    }
+                });
+            }
+            
+            // 2. Lógica del Botón "Siguiente"
+            if (i == uiquestions.size() - 1) 
+			{
+                // Si es la última pregunta, ocultar el botón				
+               // panelActual.getBtnSiguiente().setVisible(false);
+				panelActual.getBtnSiguiente().setEnabled(false);
+            } else 
+			{
+                panelActual.getBtnSiguiente().addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        setQuestion(index + 1); // Avanza a la siguiente pregunta
+                    }
+                });
+            }
+        }
+    }
+	
+    
     public void setQuestion(int index)
-    {		
-        if (panelPrincipal != null) {
+    {       
+        if (panelPrincipal != null) 
+		{
             panelCentral.remove(panelPrincipal);
         }
         
@@ -133,4 +188,71 @@ public class App extends JFrame implements WindowListener
     public void windowDeiconified(WindowEvent e){}
     public void windowIconified(WindowEvent e){}
     public void windowOpened(WindowEvent e){} 
+}
+
+
+
+// =====================================================================
+// CLASE AUXILIAR: Permite que el FlowLayout salte de línea correctamente
+// =====================================================================
+class WrapLayout extends FlowLayout {
+
+    public WrapLayout(int align, int hgap, int vgap) {
+        super(align, hgap, vgap);
+    }
+
+    @Override
+    public Dimension preferredLayoutSize(Container target) {
+        return layoutSize(target, true);
+    }
+
+    @Override
+    public Dimension minimumLayoutSize(Container target) {
+        return layoutSize(target, false);
+    }
+
+    private Dimension layoutSize(Container target, boolean preferred) {
+        synchronized (target.getTreeLock()) {
+            int targetWidth = target.getSize().width;
+            
+            // Si el contenedor está dentro de un JScrollPane, toma el ancho visible
+            if (targetWidth == 0 && target.getParent() != null) {
+                targetWidth = target.getParent().getSize().width;
+            }
+            if (targetWidth == 0) {
+                targetWidth = Integer.MAX_VALUE;
+            }
+
+            int hgap = getHgap();
+            int vgap = getVgap();
+            Insets insets = target.getInsets();
+            int horizontalInsetsAndGap = insets.left + insets.right + (hgap * 2);
+            int maxWidth = targetWidth - horizontalInsetsAndGap;
+
+            Dimension dim = new Dimension(0, 0);
+            int rowWidth = 0;
+            int rowHeight = 0;
+
+            // Recorre los botones y calcula cuándo deben saltar de línea
+            for (int i = 0; i < target.getComponentCount(); i++) {
+                Component m = target.getComponent(i);
+                if (m.isVisible()) {
+                    Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
+                    
+                    // Si añadir este botón supera el ancho del panel, salta de renglón
+                    if (rowWidth + d.width > maxWidth && rowWidth > 0) {
+                        dim.width = Math.max(dim.width, rowWidth);
+                        dim.height += rowHeight + vgap;
+                        rowWidth = 0;
+                        rowHeight = 0;
+                    }
+                    rowWidth += d.width + hgap;
+                    rowHeight = Math.max(rowHeight, d.height);
+                }
+            }
+            dim.width = Math.max(dim.width, rowWidth);
+            dim.height += rowHeight + insets.top + insets.bottom + vgap * 2;
+            return dim;
+        }
+    }
 }
