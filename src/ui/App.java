@@ -78,6 +78,11 @@ public class App extends JFrame implements WindowListener
                     setQuestion(index); 
                 }
             });
+			
+			Dimension size = new Dimension(50, 40);
+			btnPregunta.setPreferredSize(size);
+			btnPregunta.setMinimumSize(size);
+			btnPregunta.setMaximumSize(size);
             
             uiquestions.get(index).setButton(btnPregunta);
             panelIzquierdo.add(btnPregunta);
