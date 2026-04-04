@@ -11,12 +11,27 @@ import javax.swing.event.*;
 
 public class App extends JFrame implements WindowListener
 {
+	/*
     private UIQuestion panelPrincipal; 
     private JPanel panelIzquierdo; 
     private JPanel panelCentral;   
     private JPanel contenedorBase; 
     private ExamDTO examdto;
     private List<UIQuestion> uiquestions;
+	*/
+	private UIQuestion panelPrincipal; 
+    private JPanel panelIzquierdo; 
+    private JPanel panelCentral;   
+    private JPanel contenedorBase; 
+    private ExamDTO examdto;
+    private List<UIQuestion> uiquestions;
+    
+    // --- NUEVAS VARIABLES DE NAVEGACIÓN GLOBAL ---
+    private int indiceActual = 0;
+    private JButton btnAnterior;
+    private JButton btnMarcar;
+    private JButton btnCompleta;
+    private JButton btnSiguiente;
     
     public App(String label, ExamDTO examdto)
     {
@@ -59,6 +74,8 @@ public class App extends JFrame implements WindowListener
         
         for (int i = 0; i < questions.size(); i++) 
         {    
+			String temp = examdto.getQuestions().get(i).getText();
+			examdto.getQuestions().get(i).setText(String.valueOf(i + 1)+". "+temp);
             uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
             
             // ¡CAMBIO AQUÍ! Usamos CustomButton con LIGHT_GRAY por defecto
@@ -87,85 +104,95 @@ public class App extends JFrame implements WindowListener
             uiquestions.get(index).setButton(btnPregunta);
             panelIzquierdo.add(btnPregunta);
         }
-        
-        setupBotonesNavegacion();
 		
-		
-		
-        
-        // ¡NUEVO! Llamamos al método que configura la navegación una vez que uiquestions está lleno
-        setupBotonesNavegacion();
-        
+		// ... tu ciclo for donde agregas los botones termina justo arriba de esto ...
 
-		// 2. ENVUÉLVELO EN EL SCROLLPANE NORMALMENTE Y APAGA EL SCROLL HORIZONTAL
+        // 1. CREAMOS EL SCROLLPANE Y LE QUITAMOS EL BORDE
         JScrollPane scrollIzquierdo = new JScrollPane(panelIzquierdo);
         scrollIzquierdo.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); 
         scrollIzquierdo.setPreferredSize(new Dimension(0, 0));
+        scrollIzquierdo.setBorder(BorderFactory.createEmptyBorder()); // ¡CAMBIO! Adiós borde feo
         
+        // 2. CREAMOS EL PANEL ENVOLTORIO PARA LA SECCIÓN IZQUIERDA
+        JPanel wrapperIzquierdo = new JPanel(new BorderLayout());
+        
+        // 3. CREAMOS LA ETIQUETA "Preguntas"
+        JLabel lblPreguntas = new JLabel("Preguntas", SwingConstants.CENTER);
+        lblPreguntas.setFont(new Font("Arial", Font.BOLD, 18));
+        // Un poco de margen arriba y abajo para que no se vea amontonado
+        lblPreguntas.setBorder(BorderFactory.createEmptyBorder(10, 0, 15, 0)); 
+        
+        // 4. ARMAMOS EL LADO IZQUIERDO
+        wrapperIzquierdo.add(lblPreguntas, BorderLayout.NORTH);
+        wrapperIzquierdo.add(scrollIzquierdo, BorderLayout.CENTER);
+        
+        // 5. LO AGREGAMOS AL PANEL CENTRAL (Usando el wrapper en vez del scroll directo)
         GridBagConstraints gbcIzquierdo = new GridBagConstraints();
         gbcIzquierdo.fill = GridBagConstraints.BOTH; 
         gbcIzquierdo.weighty = 1.0; 
         gbcIzquierdo.gridx = 0; 
         gbcIzquierdo.gridy = 0; 
-        gbcIzquierdo.weightx = 0.15; // Mantiene estrictamente tu 15%
+        gbcIzquierdo.gridheight = 2; // Abarca la pregunta y los botones inferiores
+        gbcIzquierdo.weightx = 0.15; 
         gbcIzquierdo.insets = new Insets(10, 10, 10, 5); 
         
-        panelCentral.add(scrollIzquierdo, gbcIzquierdo);
+        panelCentral.add(wrapperIzquierdo, gbcIzquierdo);
         
+        // =========================================================
+        // 4. CREACIÓN DEL PANEL DE BOTONES INFERIOR GLOBAL (Derecha)
+        // (Tu código de los botones de abajo sigue aquí de forma normal)
+        // =========================================================
+		
+		
+        // =========================================================
+        // 4. CREACIÓN DEL PANEL DE BOTONES INFERIOR GLOBAL (Derecha)
+        // =========================================================
+        JPanel panelBotonesInferiores = new JPanel(new BorderLayout());
+        
+        btnAnterior = new CustomButton("Anterior", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
+        btnMarcar = new CustomButton("Marcar", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
+        btnCompleta = new CustomButton("Completa", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
+        btnSiguiente = new CustomButton("Siguiente", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
+        
+        JPanel panelCentroBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        panelCentroBotones.add(btnMarcar);
+        panelCentroBotones.add(btnCompleta);
+        
+        panelBotonesInferiores.add(btnAnterior, BorderLayout.WEST);   
+        panelBotonesInferiores.add(panelCentroBotones, BorderLayout.CENTER); 
+        panelBotonesInferiores.add(btnSiguiente, BorderLayout.EAST);  
+
+        GridBagConstraints gbcBotones = new GridBagConstraints();
+        gbcBotones.fill = GridBagConstraints.HORIZONTAL; 
+        gbcBotones.weighty = 0.0; // Evita que los botones crezcan verticalmente
+        gbcBotones.gridx = 1; 
+        gbcBotones.gridy = 1; // ¡Se colocan en la fila debajo de la pregunta!
+        gbcBotones.weightx = 0.8; 
+        gbcBotones.insets = new Insets(0, 5, 10, 10); 
+        
+        panelCentral.add(panelBotonesInferiores, gbcBotones);
+
+        // --- ASIGNACIÓN DE EVENTOS (Solo se hace 1 vez) ---
+        btnAnterior.addActionListener(e -> setQuestion(indiceActual - 1));
+        btnSiguiente.addActionListener(e -> setQuestion(indiceActual + 1));
+        btnMarcar.addActionListener(e -> uiquestions.get(indiceActual).alternarMarcar());
+        btnCompleta.addActionListener(e -> uiquestions.get(indiceActual).alternarCompletar());
+        
+        // Iniciamos en la primera pregunta
         setQuestion(0);
         
         setVisible(true);
-    }    
-    
-    // ==========================================
-    // ¡NUEVO MÉTODO DE CONFIGURACIÓN!
-    // ==========================================
-    private void setupBotonesNavegacion() 
-	{
-        for (int i = 0; i < uiquestions.size(); i++) 
-		{
-            UIQuestion panelActual = uiquestions.get(i);
-            final int index = i; // Variable final para usar dentro de los ActionListeners
-            
-            // 1. Lógica del Botón "Anterior"
-            if (i == 0) 
-			{
-                //panelActual.getBtnAnterior().setVisible(false);
-				panelActual.getBtnAnterior().setEnabled(false);
-            } else {
-                panelActual.getBtnAnterior().addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        setQuestion(index - 1); // Retrocede a la pregunta anterior
-                    }
-                });
-            }
-            
-            // 2. Lógica del Botón "Siguiente"
-            if (i == uiquestions.size() - 1) 
-			{
-                // Si es la última pregunta, ocultar el botón				
-               // panelActual.getBtnSiguiente().setVisible(false);
-				panelActual.getBtnSiguiente().setEnabled(false);
-            } else 
-			{
-                panelActual.getBtnSiguiente().addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        setQuestion(index + 1); // Avanza a la siguiente pregunta
-                    }
-                });
-            }
-        }
     }
-	
-    
-    public void setQuestion(int index)
+     
+   
+	public void setQuestion(int index)
     {       
         if (panelPrincipal != null) 
-		{
+        {
             panelCentral.remove(panelPrincipal);
         }
+        
+        indiceActual = index; // Guardamos dónde estamos parados
         
         panelPrincipal = uiquestions.get(index);
         panelPrincipal.setPreferredSize(new Dimension(0, 0));
@@ -174,17 +201,21 @@ public class App extends JFrame implements WindowListener
         gbcDerecho.fill = GridBagConstraints.BOTH; 
         gbcDerecho.weighty = 1.0; 
         gbcDerecho.gridx = 1; 
-        gbcDerecho.gridy = 0; 
+        gbcDerecho.gridy = 0; // Fila superior derecha (la fila inferior tiene los botones)
         gbcDerecho.weightx = 0.85; 
         gbcDerecho.insets = new Insets(10, 5, 10, 10); 
         
         panelCentral.add(panelPrincipal, gbcDerecho);
         
+        // --- CONTROL DE ESTADO DE LOS BOTONES ---
+        btnAnterior.setEnabled(indiceActual > 0);
+        btnSiguiente.setEnabled(indiceActual < uiquestions.size() - 1);
+        
         panelCentral.revalidate(); 
         panelCentral.repaint();    
         
         panelPrincipal.defaultFocus();
-    }    
+    }
     
     public void windowActivated(WindowEvent e){}
     public void windowClosed(WindowEvent e){System.out.printf("\nCERRANDO");}

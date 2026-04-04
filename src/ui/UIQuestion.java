@@ -92,8 +92,9 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             gbc.weighty = 0.0; 
             
             if (options != null) {
+				int i = 0;
                 for (OptionDTO option : options) {
-                    JRadioButton rb = new JRadioButton(option.getText());
+                    JRadioButton rb = new JRadioButton(Character.toString(i+'a')+". "+option.getText());
                     rb.setFont(fontOptions);
 					rb.setFocusPainted(false);
 					
@@ -105,6 +106,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     buttonGroup.add(rb); 
                     add(rb, gbc);        
                     gbc.gridy++; 
+					i++;
                 }
             }
             
@@ -146,7 +148,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     gbcCol.gridx = 0;
                     gbcCol.gridy = i;
                     gbcCol.weightx = 0.7; // Ocupa el 50% del ancho
-                    JLabel lblStatement = new JLabel("<html>"+Integer.toString(i+1)+". " + pair.getStatement() + "</html>");
+                    JLabel lblStatement = new JLabel("<html>"+Character.toString(i+'a')+". " + pair.getStatement() + "</html>");
                     lblStatement.setFont(fontOptions);
                     pnlColumnas.add(lblStatement, gbcCol);
                     
@@ -172,56 +174,26 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             gbc.weighty = 1.0; 
             add(new JPanel(), gbc);
         }
-
-        // ==========================================
-        // 3. BARRA DE BOTONES INFERIOR
-        // ==========================================
-        gbc.gridy++; 
-        gbc.weighty = 0.0; 
-        gbc.fill = GridBagConstraints.HORIZONTAL; 
-        
-        JPanel panelBotonesInferiores = new JPanel(new BorderLayout());
-        
-        btnAnterior = new CustomButton("Anterior", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
-        btnMarcar = new CustomButton("Marcar", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
-        btnCompleta = new CustomButton("Completa", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
-        btnSiguiente = new CustomButton("Siguiente", new Font("Arial", Font.BOLD, 16), new Color(223, 151, 23), new Color(255, 180, 50), new Color(180, 120, 10));
-        
-        // Lógica de estados para Marcar y Completar
-        btnMarcar.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (estado == 1) { estado = 0; } else { estado = 1; }
-                actualizarColorBotonIzquierdo();
-            }
-        });
-
-        btnCompleta.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (estado == 2) { estado = 0; } else { estado = 2; }
-                actualizarColorBotonIzquierdo();
-            }
-        });
-
-        JPanel panelCentro = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
-        panelCentro.add(btnMarcar);
-        panelCentro.add(btnCompleta);
-        
-        panelBotonesInferiores.add(btnAnterior, BorderLayout.WEST);   
-        panelBotonesInferiores.add(panelCentro, BorderLayout.CENTER); 
-        panelBotonesInferiores.add(btnSiguiente, BorderLayout.EAST);  
-        
-        add(panelBotonesInferiores, gbc);
+	}
+	
+	
+	public void setButton(JButton btn){ this.btn = btn; }
+    public JButton getButton(){ return btn; }
+    
+    // ==========================================
+    // ¡NUEVOS MÉTODOS PÚBLICOS PARA EL ESTADO!
+    // ==========================================
+    public void alternarMarcar() 
+	{
+        if (estado == 1) { estado = 0; } else { estado = 1; }
+        actualizarColorBotonIzquierdo();
     }
-	
-	public void setButton(JButton btn){	this.btn = btn;}
-	public JButton getButton(){	return btn;}
-	
-    public JButton getBtnAnterior() { return btnAnterior; }
-    public JButton getBtnMarcar() { return btnMarcar; }
-    public JButton getBtnCompleta() { return btnCompleta; }
-    public JButton getBtnSiguiente() { return btnSiguiente; }
+
+    public void alternarCompletar() 
+	{
+        if (estado == 2) { estado = 0; } else { estado = 2; }
+        actualizarColorBotonIzquierdo();
+    }
     
     // ==========================================
     // ACTUALIZAR ESTADO DEL BOTÓN
