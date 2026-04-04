@@ -55,83 +55,37 @@
       "type": "OPEN_ENDED",
       "options": []
     },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
-    },
-    {
-      "id": 103,
-      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
-      "type": "OPEN_ENDED",
-      "options": []
+	{
+      "id": 104,
+      "text": "Relaciona los siguientes conceptos de programación en Java con su palabra clave o definición correcta:",
+      "type": "MATCHING",
+      "matchPairs": [
+        {
+          "id": 4001,
+          "statement": "Modificador que restringe el acceso para que solo sea visible dentro de la propia clase.",
+          "answer": "private"
+        },
+        {
+          "id": 4002,
+          "statement": "Palabra clave utilizada para que una clase herede de otra clase principal.",
+          "answer": "extends"
+        },
+        {
+          "id": 4003,
+          "statement": "Modificador que hace que una variable pertenezca a la clase y no a las instancias (objetos).",
+          "answer": "static"
+        },
+        {
+          "id": 4004,
+          "statement": "Tipo de dato primitivo que solo puede almacenar los valores true o false.",
+          "answer": "boolean"
+        },
+        {
+          "id": 4005,
+          "statement": "Mecanismo que permite a una clase tener múltiples métodos con el mismo nombre pero diferente firma (parámetros).",
+          "answer": "Sobrecarga (Overloading)"
+        }
+      ]
     }
   ]
 }

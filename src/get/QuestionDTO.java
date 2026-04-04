@@ -1,22 +1,20 @@
-
 package get;
 
 import java.util.List;
 
-
-
 public class QuestionDTO 
 {
     private Long id;
-	private Long points;
-    private String text;
-    private QuestionType type; // Agregamos el tipo de pregunta
-    private List<OptionDTO> options; // Irá vacío si es OPEN_ENDED
+    private Long points;
+    private String text; // Para MATCHING, esto puede ser la instrucción (Ej. "Relaciona las siguientes columnas")
+    private QuestionType type; 
+    
+    private List<OptionDTO> options; // Irá vacío si es OPEN_ENDED o MATCHING
+    private List<MatchPairDTO> matchPairs; // NUEVO: Lista de pares para MATCHING
 
     // Getters y Setters...
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-	
 	
     public Long getPoints() { return points; }
     public void setPoints(Long points) { this.points = points; }
@@ -29,4 +27,8 @@ public class QuestionDTO
     
     public List<OptionDTO> getOptions() { return options; }
     public void setOptions(List<OptionDTO> options) { this.options = options; }
+    
+    // NUEVOS GETTERS Y SETTERS
+    public List<MatchPairDTO> getMatchPairs() { return matchPairs; }
+    public void setMatchPairs(List<MatchPairDTO> matchPairs) { this.matchPairs = matchPairs; }
 }

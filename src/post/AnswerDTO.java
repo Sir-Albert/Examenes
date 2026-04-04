@@ -1,5 +1,6 @@
-
 package post;
+
+import java.util.Map;
 
 public class AnswerDTO {
     private Long questionId;
@@ -10,6 +11,10 @@ public class AnswerDTO {
     // Se usa si la pregunta era OPEN_ENDED (puede ser null)
     private String textResponse;   
 
+    // NUEVO: Se usa si la pregunta era MATCHING (puede ser null)
+    // Llave: ID del MatchPair (el enunciado), Valor: La respuesta seleccionada
+    private Map<Long, String> matchingResponses;
+
     // Getters y Setters...
     public Long getQuestionId() { return questionId; }
     public void setQuestionId(Long questionId) { this.questionId = questionId; }
@@ -19,4 +24,8 @@ public class AnswerDTO {
     
     public String getTextResponse() { return textResponse; }
     public void setTextResponse(String textResponse) { this.textResponse = textResponse; }
+
+    // Nuevos Getters y Setters para Matching
+    public Map<Long, String> getMatchingResponses() { return matchingResponses; }
+    public void setMatchingResponses(Map<Long, String> matchingResponses) { this.matchingResponses = matchingResponses; }
 }

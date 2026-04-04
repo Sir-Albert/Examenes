@@ -21,7 +21,7 @@ public class App extends JFrame implements WindowListener
     public App(String label, ExamDTO examdto)
     {
         super(label);  
-        setSize(640,600);
+        setSize(1080,720);
         setMinimumSize(new Dimension(640,480));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
         addWindowListener(this);
