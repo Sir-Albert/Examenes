@@ -14,6 +14,12 @@ import javax.swing.border.Border;
 import post.AnswerDTO; // ¡NUEVO!
 import java.util.Map; // ¡NUEVO!
 import java.util.HashMap; // ¡NUEVO!
+//REVISAR
+/*
+	addActionListener
+	y addDocumentListener
+*/
+
 
 public class UIQuestion extends JPanel implements ActionListener, FocusListener
 {
@@ -81,6 +87,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             // --- PREGUNTA ABIERTA ---
             textArea = new JTextArea(10, 30); 
             textArea.setFont(fontOptions);
+			textArea.setTabSize(4);
             textArea.setLineWrap(true);       
             textArea.setWrapStyleWord(true);  
 			
