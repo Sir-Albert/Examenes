@@ -11,6 +11,10 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
 
+import post.AnswerDTO; // ¡NUEVO!
+import java.util.Map; // ¡NUEVO!
+import java.util.HashMap; // ¡NUEVO!
+
 public class UIQuestion extends JPanel implements ActionListener, FocusListener
 {
     private App app;
@@ -18,6 +22,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     private Font fontOptions;
     private JLabel question_text;
     private GridBagConstraints gbc;
+	private AnswerDTO answer;
 	
     private int estado = 0; // 0 = Default, 1 = Marcado, 2 = Completado
 	private JButton btn;
@@ -41,6 +46,10 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         this.app = app;
         setLayout(new GridBagLayout());
         gbc = new GridBagConstraints();
+
+		// ¡INICIALIZAR RESPUESTA!
+        this.answer = new AnswerDTO();
+        this.answer.setQuestionId(questionDTO.getId()); // Asumiendo que existe getId()
 
         // Configuración base de GridBagConstraints
         gbc.insets = new Insets(10, 10, 10, 10); // Márgenes
@@ -74,6 +83,18 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             textArea.setFont(fontOptions);
             textArea.setLineWrap(true);       
             textArea.setWrapStyleWord(true);  
+			
+			// ¡NUEVO! Escuchar cada vez que el usuario teclea algo
+            textArea.getDocument().addDocumentListener(new DocumentListener() {
+                public void changedUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
+                public void removeUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
+                public void insertUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
+
+                private void actualizarRespuestaAbierta() {
+                    answer.setTextResponse(textArea.getText());
+                    System.out.println(answer.toString());
+                }
+            });
             
             scrollPane = new JScrollPane(textArea);
             
@@ -102,7 +123,11 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 						public void mouseExited(java.awt.event.MouseEvent evt) { rb.setBackground(UIManager.getColor("RadioButton.background")); }	
 						public void mouseEntered(java.awt.event.MouseEvent evt) { rb.setBackground(new Color(230,230,230)); }	
 					});				
-					
+					// ¡NUEVO! Escuchar cuando se selecciona esta opción
+                    rb.addActionListener(e -> {
+                        answer.setSelectedOptionId(option.getId()); // Asumiendo que OptionDTO tiene getId()
+                        System.out.println(answer.toString());
+                    });
                     buttonGroup.add(rb); 
                     add(rb, gbc);        
                     gbc.gridy++; 
@@ -120,7 +145,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             // --- RELACIÓN DE COLUMNAS (MATCHING) ---
             List<MatchPairDTO> matchPairs = questionDTO.getMatchPairs();
             matchingComboBoxes = new ArrayList<>();
-            
+            // ¡NUEVO! Preparar el mapa de respuestas para evitar NullPointerException
+            answer.setMatchingResponses(new HashMap<>());
             if (matchPairs != null && !matchPairs.isEmpty()) 
 			{
                 // 1. Recolectar todas las respuestas y desordenarlas
@@ -158,6 +184,22 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     gbcCol.weightx = 0.3; // Ocupa el otro 50%
                     JComboBox<String> comboBox = new JComboBox<>(respuestasDesordenadas);
                     comboBox.setFont(fontOptions);
+					
+					// ¡NUEVO! Escuchar cada vez que se selecciona un elemento de la lista
+                    comboBox.addActionListener(e -> {
+                        String seleccion = (String) comboBox.getSelectedItem();
+                        
+                        if (seleccion != null && !seleccion.equals("Seleccione una opción...")) {
+                            answer.getMatchingResponses().put(pair.getId(), seleccion); // Asumiendo getId() en MatchPairDTO
+                        } else {
+                            answer.getMatchingResponses().remove(pair.getId()); // Si vuelve a "Seleccione...", lo quitamos
+                        }
+                        System.out.println(answer.toString());
+                    });
+					
+					
+					
+					
                     pnlColumnas.add(comboBox, gbcCol);
                     
                     // Guardamos la referencia por si ocupas evaluar la respuesta luego
