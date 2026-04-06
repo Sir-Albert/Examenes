@@ -80,6 +80,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         // 2. CONTENIDO DINÁMICO SEGÚN EL TIPO
         // ==========================================
         gbc.gridy++; 
+		
         
         if (questionDTO.getType() == QuestionType.OPEN_ENDED) 
 		{
