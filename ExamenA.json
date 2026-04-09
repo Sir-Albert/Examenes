@@ -59,6 +59,7 @@
       "id": 104,
       "text": "Relaciona los siguientes conceptos de programación en Java con su palabra clave o definición correcta:",
       "type": "MATCHING",
+	  "urlImage":"img/cat70.png",
       "matchPairs": [
         {
           "id": 4001,
@@ -86,6 +87,12 @@
           "answer": "Sobrecarga (Overloading)"
         }
       ]
+    },
+	{
+      "id": 105,
+      "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple. Lee con atención cada enunciado antes de responder.",
+      "type": "INFO",
+	  "urlImage":"img/cat70.png"
     }
   ]
 }

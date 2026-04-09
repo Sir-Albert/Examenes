@@ -1,5 +1,6 @@
 package ui;
 
+
 import get.*;
 import java.util.List;
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ import javax.swing.border.Border;
 import post.AnswerDTO; // ¡NUEVO!
 import java.util.Map; // ¡NUEVO!
 import java.util.HashMap; // ¡NUEVO!
+import java.util.Base64; // ¡NUEVO! Necesario para decodificar la imagen
 //REVISAR
 /*
 	addActionListener
@@ -29,6 +31,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     private JLabel question_text;
     private GridBagConstraints gbc;
 	private AnswerDTO answer;
+	private QuestionType type;
 	
     private int estado = 0; // 0 = Default, 1 = Marcado, 2 = Completado
 	private JButton btn;
@@ -56,13 +59,14 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		// ¡INICIALIZAR RESPUESTA!
         this.answer = new AnswerDTO();
         this.answer.setQuestionId(questionDTO.getId()); // Asumiendo que existe getId()
+		this.type = questionDTO.getType();
 
         // Configuración base de GridBagConstraints
         gbc.insets = new Insets(10, 10, 10, 10); // Márgenes
         fontTitle = new Font("Nuevo", Font.BOLD, 24);
         fontOptions = new Font("Nuevo", Font.PLAIN, 18);
         
-        // ==========================================
+       // ==========================================
         // 1. TEXTO DE LA PREGUNTA (Instrucción General)
         // ==========================================
         gbc.gridy = 0; 
@@ -77,9 +81,38 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         add(question_text, gbc);
         
         // ==========================================
+        // ¡NUEVO! IMAGEN DE LA PREGUNTA (Si existe)
+        // ==========================================
+        String base64Img = questionDTO.getBase64Image();
+        if (base64Img != null && !base64Img.trim().isEmpty()) 
+        {
+            try {
+                // Si el base64 viene de un origen web, a veces trae el prefijo "data:image/png;base64,"
+                // Necesitamos quitarlo antes de decodificar.
+                if (base64Img.contains(",")) {
+                    base64Img = base64Img.split(",")[1];
+                }
+                
+                // Decodificamos el string a un arreglo de bytes
+                byte[] imageBytes = Base64.getDecoder().decode(base64Img);
+                
+                // Convertimos los bytes a un Icono y lo metemos en un JLabel
+                ImageIcon imageIcon = new ImageIcon(imageBytes);
+                JLabel imageLabel = new JLabel(imageIcon);
+                
+                // Movemos una fila hacia abajo y lo agregamos
+                gbc.gridy++; 
+                add(imageLabel, gbc);
+                
+            } catch (Exception ex) {
+                System.out.println("Error decodificando la imagen Base64: " + ex.getMessage());
+            }
+        }
+        
+        // ==========================================
         // 2. CONTENIDO DINÁMICO SEGÚN EL TIPO
         // ==========================================
-        gbc.gridy++; 
+        gbc.gridy++;
 		
         
         if (questionDTO.getType() == QuestionType.OPEN_ENDED) 
@@ -224,9 +257,19 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             gbc.weighty = 1.0; 
             add(new JPanel(), gbc);
         }
+		else if (questionDTO.getType() == QuestionType.INFO) 
+		{
+            // --- TIPO INFORMATIVO ---
+            // No agregamos componentes de interacción.
+            // Ponemos un panel invisible con peso para que el texto/imagen se queden arriba.
+            gbc.weighty = 1.0;
+            add(new JPanel(), gbc);
+        }		
 	}
 	
 	
+    public QuestionType getType() { return type; }
+    
 	public void setButton(JButton btn){ this.btn = btn; }
     public JButton getButton(){ return btn; }
     

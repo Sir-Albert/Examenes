@@ -74,8 +74,11 @@ public class App extends JFrame implements WindowListener
         
         for (int i = 0; i < questions.size(); i++) 
         {    
-			String temp = examdto.getQuestions().get(i).getText();
-			examdto.getQuestions().get(i).setText(String.valueOf(i + 1)+". "+temp);
+			if(examdto.getQuestions().get(i).getType() != QuestionType.INFO)
+			{
+				String temp = examdto.getQuestions().get(i).getText();
+				examdto.getQuestions().get(i).setText(String.valueOf(i + 1)+". "+temp);
+			}
             uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
             
             // ¡CAMBIO AQUÍ! Usamos CustomButton con LIGHT_GRAY por defecto
@@ -208,6 +211,17 @@ public class App extends JFrame implements WindowListener
         panelCentral.add(panelPrincipal, gbcDerecho);
         
         // --- CONTROL DE ESTADO DE LOS BOTONES ---
+		if (uiquestions.get(index).getType() == QuestionType.INFO) 
+		{
+            btnMarcar.setEnabled(false);   
+            btnCompleta.setEnabled(false); 
+        }
+		else
+		{
+            btnMarcar.setEnabled(true);   
+            btnCompleta.setEnabled(true); 
+		}
+			
         btnAnterior.setEnabled(indiceActual > 0);
         btnSiguiente.setEnabled(indiceActual < uiquestions.size() - 1);
         

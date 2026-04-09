@@ -9,6 +9,10 @@ public class QuestionDTO
     private String text; // Para MATCHING, esto puede ser la instrucción (Ej. "Relaciona las siguientes columnas")
     private QuestionType type; 
     
+	
+	private String urlImage;
+	private String base64Image;
+	
     private List<OptionDTO> options; // Irá vacío si es OPEN_ENDED o MATCHING
     private List<MatchPairDTO> matchPairs; // NUEVO: Lista de pares para MATCHING
 
@@ -31,4 +35,13 @@ public class QuestionDTO
     // NUEVOS GETTERS Y SETTERS
     public List<MatchPairDTO> getMatchPairs() { return matchPairs; }
     public void setMatchPairs(List<MatchPairDTO> matchPairs) { this.matchPairs = matchPairs; }
+	
+	// ¡NUEVOS GETTERS Y SETTERS PARA LA IMAGEN!
+    public String getBase64Image() { return base64Image; }
+    public void setBase64Image(String base64Image) { this.base64Image = base64Image; }
+	
+	
+	// ¡NUEVOS GETTERS Y SETTERS PARA LA IMAGEN!
+    public String getUrlImage() { return urlImage; }
+    public void setUrlImage(String urlImage) { this.urlImage = urlImage; }
 }

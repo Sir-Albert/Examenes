@@ -4,5 +4,6 @@ public enum QuestionType
 {
     MULTIPLE_CHOICE,
     OPEN_ENDED,
-    MATCHING // Nuevo tipo de pregunta de relación
+    MATCHING,
+    INFO // ¡NUEVO! Tipo informativo (sin respuesta)
 }

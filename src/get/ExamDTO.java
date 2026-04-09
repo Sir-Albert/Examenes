@@ -8,6 +8,10 @@ import java.lang.reflect.Type;
 import java.io.*;
 
 import java.util.List;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Base64;
 // Objeto principal que representa el examen
 public class ExamDTO 
 {
@@ -50,7 +54,29 @@ public class ExamDTO
     public void setDescription(String description) { this.description = description; }
     
     public List<QuestionDTO> getQuestions() { return questions; }
-    public void setQuestions(List<QuestionDTO> questions) { this.questions = questions; }
+    public void setQuestions(List<QuestionDTO> questions) 
+	{ 
+		this.questions = questions; 
+		
+        for (int i = 0; i < this.questions.size(); i++) 
+        {    	
+			
+			String urlImage = this.questions.get(i).getUrlImage();
+			if (urlImage != null && !urlImage.trim().isEmpty())
+			{				
+				try
+				{
+					byte[] imageBytes = Files.readAllBytes(Paths.get(urlImage));					
+					// 2. Encode bytes to Base64 string
+					String encodedImage = Base64.getEncoder().encodeToString(imageBytes);
+					this.questions.get(i).setBase64Image(encodedImage);
+				}catch(IOException e)
+				{
+					e.printStackTrace();
+				}
+			}
+		}
+	}
 	
 	    
     private void serializar_json()
