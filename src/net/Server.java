@@ -1,9 +1,6 @@
 
 
-/*
-javac -d bin src/taller6/*.java
-java -cp bin taller6.Main
-*/
+package net;
 
 import java.util.concurrent.*;
 

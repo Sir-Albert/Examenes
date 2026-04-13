@@ -9,6 +9,7 @@ import java.util.*;
 import get.*;
 import post.*;
 import ui.*;
+import net.*;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -19,34 +20,59 @@ public class Main
     public static void main(String []args)
     {   
 		
-	
-		ExamDTO exa = new ExamDTO("ExamenA.json");
-		System.out.printf("%s",exa);	
-		try
-        {         
-            //CARGAR INTERFAZ DE SISTEMA
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            //REVERTIR
-            //UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-        }
-        catch(Exception error)
-        {
-            System.out.println(error);
-        }       
-	
-		SwingUtilities.invokeLater( () ->		
-		{
-			App app = new App(exa.getTitle(),exa);
-			
-		});
-	
+		Server server = null;
+		Cliente cliente = null;
 		Thread mainThread = null;
+		Thread secondThread = null;
 		if(args.length<1)
 			return;
-		if(args[0].equals("Server"))	
-			mainThread = new Thread( new Server(10000) );			
+		if(args[0].equals("Server"))
+		{
+			server = new Server(10000);
+			mainThread = new Thread( server);	
+		}			
 		else if(args[0].equals("Cliente"))
-			mainThread = new Thread( new Cliente("1229948","127.0.0.1",10000) );
+		{
+			cliente = new Cliente("1229948","127.0.0.1",10000);
+			mainThread = new Thread( cliente);
+		}
+		else if(args[0].equals("Both"))
+		{			
+			server = new Server(10000);
+			cliente = new Cliente("1229948","127.0.0.1",10000);
+			mainThread =  new Thread( server);			
+			secondThread =  new Thread( cliente);		
+			
+			
+			mainThread.start();
+			secondThread.start();			
+			
+	
+			ExamDTO exa = new ExamDTO("ExamenA.json");
+			System.out.printf("%s",exa);	
+		
+		
+			SwingUtilities.invokeLater( () ->		
+			{
+				App app = new App(exa.getTitle(),exa);
+				
+			});
+			
+			
+			try
+			{
+				mainThread.join();
+				secondThread.join();
+			}
+			catch(InterruptedException error)
+			{
+				error.printStackTrace();
+			}					
+		}
+		
+		
+		
+		
 		if(mainThread == null)
 			return;
 		mainThread.start();

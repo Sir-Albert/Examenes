@@ -1,4 +1,5 @@
-
+package net;
+import post.*;
 import java.util.*;
 import java.io.*;
 import java.net.*;
@@ -6,11 +7,13 @@ import java.util.concurrent.*;
 
 public class Cliente implements Runnable
 {
+	private ExamSubmissionDTO examSubmissionDTO;
     private String serverAddress;
     private int port;
     private String username;
 	private boolean correr;
 	private Socket socket;
+	private Exchanger<String> exchanger;
 	
     public Cliente(String username,String serverAddress, int port)
     {
@@ -18,6 +21,8 @@ public class Cliente implements Runnable
         this.port = port;
 		this.username = username;
         this.correr = true;
+		examSubmissionDTO = new ExamSubmissionDTO();
+		exchanger = new Exchanger<String>();	
     }
     
     public void run() 
@@ -58,6 +63,8 @@ public class Cliente implements Runnable
             e.printStackTrace();
         }
     }
+	
+	public Exchanger<String> getExchange(){return exchanger;}
     
 	
     private Thread verMensajes(BufferedReader param_serverIn)
@@ -93,7 +100,16 @@ public class Cliente implements Runnable
             while(correr)
             {
                 //CAPTURA DE MENSAJE POR EL USUARIO
-                userInput = input.nextLine();
+                //userInput = input.nextLine();
+				try 
+				{
+					//INTERCAMBIAR BUFFER VACIO POR BUFFER CON ALGO.
+					userInput = exchanger.exchange(new String());
+				} 
+				catch(InterruptedException exc) {
+					System.out.println(exc);
+				}
+				
                 //SE ENVIA AL SERVIDOR
                 out.println(userInput);             
             }

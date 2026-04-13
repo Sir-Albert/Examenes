@@ -8,6 +8,7 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.*;
+import java.util.concurrent.*;
 
 public class App extends JFrame implements WindowListener
 {
@@ -32,10 +33,12 @@ public class App extends JFrame implements WindowListener
     private JButton btnMarcar;
     private JButton btnCompleta;
     private JButton btnSiguiente;
+	private Exchanger<String> exchanger;
     
-    public App(String label, ExamDTO examdto)
+    public App(String label, ExamDTO examdto,Exchanger<String> exchanger)
     {
         super(label);  
+		this.exchanger = exchanger;
         setSize(1080,720);
         setMinimumSize(new Dimension(640,480));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           

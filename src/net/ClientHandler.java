@@ -1,9 +1,5 @@
 
-
-/*
-javac -d bin src/taller6/*.java
-java -cp bin taller6.Main
-*/
+package net;
 
 
 import java.io.*;
@@ -59,6 +55,12 @@ public class ClientHandler implements Runnable
 					System.out.println(message);
 					response = PostHandler.procesar(this,message);
 					sendMessage(socket,response);					
+				}
+				else
+				{
+					System.out.println("RAW: "+message);
+					//response = PostHandler.procesar(this,message);
+					//sendMessage(socket,response);					
 				}
             }
         } 
