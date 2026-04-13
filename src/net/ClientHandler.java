@@ -2,6 +2,7 @@
 package net;
 
 
+import post.*;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -12,12 +13,14 @@ public class ClientHandler implements Runnable
     private Socket socket;
 	private String matricula;
     private BufferedReader in;
+	private ExamSubmissionDTO examSubmissionDTO;
 
     public ClientHandler(Socket socket,List<ClientHandler> clientes) 
     {
         this.clientes = clientes;
         this.socket = socket;
         this.matricula = "";
+		this.examSubmissionDTO = new ExamSubmissionDTO();
         try 
         {
             //SE CREA UN BUFFER PARA LA RECEPCION DE MENSAJES DEL SERVIDOR
@@ -43,6 +46,8 @@ public class ClientHandler implements Runnable
 					System.out.println(message);
 					response = "AUTH recibido";
 					sendMessage(socket,response);	
+					String username = message.replaceFirst("AUTH,", "");					
+					examSubmissionDTO.setStudentId(Long.parseLong(username));
 				}				
                 else if(message.startsWith("GET,"))
                 {
@@ -58,7 +63,9 @@ public class ClientHandler implements Runnable
 				}
 				else
 				{
-					System.out.println("RAW: "+message);
+					System.out.println("RAW: "+message);	
+					examSubmissionDTO.addAnswerDTO(message);
+					System.out.printf("\n EXAMEN \n"+examSubmissionDTO.toString());
 					//response = PostHandler.procesar(this,message);
 					//sendMessage(socket,response);					
 				}

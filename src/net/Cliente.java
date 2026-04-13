@@ -21,7 +21,7 @@ public class Cliente implements Runnable
         this.port = port;
 		this.username = username;
         this.correr = true;
-		examSubmissionDTO = new ExamSubmissionDTO();
+		examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(username));
 		exchanger = new Exchanger<String>();	
     }
     
@@ -40,7 +40,7 @@ public class Cliente implements Runnable
             try
             {                
                 //SE ENVIA AL SERVIDOR EL USERNAME				
-                out.println("username:"+username);
+                out.println("AUTH,"+username);
             }catch(Exception er)
             {
                 correr= false;     

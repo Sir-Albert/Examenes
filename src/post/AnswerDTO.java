@@ -44,4 +44,19 @@ public class AnswerDTO
         String json = gson.toJson(this);
 		return json;
 	}
+	
+	
+	 @Override
+	public boolean equals(Object obj)
+	{
+		if (this == obj)
+			return true;
+		if (obj == null || getClass() != obj.getClass()) 
+			return false;
+		AnswerDTO otro = (AnswerDTO) obj; 
+		if(getQuestionId() == otro.getQuestionId())
+			return true;
+		return false;
+	}  
+	
 }

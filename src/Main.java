@@ -20,7 +20,17 @@ public class Main
 {
     public static void main(String []args)
     {   
-		
+		try
+        {         
+            //CARGAR INTERFAZ DE SISTEMA
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            //REVERTIR
+            //UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+        }
+        catch(Exception error)
+        {
+            System.out.println(error);
+        }  
 		Server server = null;
 		Cliente cliente = null;
 		Thread mainThread = null;
