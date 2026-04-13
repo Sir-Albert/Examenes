@@ -16,6 +16,9 @@ import post.AnswerDTO; // ¡NUEVO!
 import java.util.Map; // ¡NUEVO!
 import java.util.HashMap; // ¡NUEVO!
 import java.util.Base64; // ¡NUEVO! Necesario para decodificar la imagen
+
+import java.util.concurrent.*;
+
 //REVISAR
 /*
 	addActionListener
@@ -48,11 +51,13 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     private JButton btnMarcar;
     private JButton btnCompleta;
     private JButton btnSiguiente;
+	private Exchanger<String> exchanger;
 	
-    public UIQuestion(App app, QuestionDTO questionDTO)
+    public UIQuestion(App app, QuestionDTO questionDTO,Exchanger<String> exchanger)
     {
         super();
         this.app = app;
+		this.exchanger = exchanger;
         setLayout(new GridBagLayout());
         gbc = new GridBagConstraints();
 
@@ -133,7 +138,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 
                 private void actualizarRespuestaAbierta() {
                     answer.setTextResponse(textArea.getText());
-                    System.out.println(answer.toString());
+                    //System.out.println(answer.toString());					
+					sendAnswer(answer.toString());
                 }
             });
             
@@ -167,7 +173,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 					// ¡NUEVO! Escuchar cuando se selecciona esta opción
                     rb.addActionListener(e -> {
                         answer.setSelectedOptionId(option.getId()); // Asumiendo que OptionDTO tiene getId()
-                        System.out.println(answer.toString());
+                        //System.out.println(answer.toString());						
+						sendAnswer(answer.toString());
                     });
                     buttonGroup.add(rb); 
                     add(rb, gbc);        
@@ -235,7 +242,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                         } else {
                             answer.getMatchingResponses().remove(pair.getId()); // Si vuelve a "Seleccione...", lo quitamos
                         }
-                        System.out.println(answer.toString());
+						sendAnswer(answer.toString());
+                        //System.out.println(answer.toString());
                     });
 					
 					
@@ -267,6 +275,18 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         }		
 	}
 	
+	
+	private void sendAnswer(String ans)
+	{		
+		try 
+		{
+			//INTERCAMBIAR BUFFER VACIO POR BUFFER CON ALGO.
+			String blank = exchanger.exchange(ans);
+		} 
+		catch(InterruptedException exc) {
+			System.out.println(exc);
+		}		
+	}
 	
     public QuestionType getType() { return type; }
     

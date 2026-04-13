@@ -82,7 +82,7 @@ public class App extends JFrame implements WindowListener
 				String temp = examdto.getQuestions().get(i).getText();
 				examdto.getQuestions().get(i).setText(String.valueOf(i + 1)+". "+temp);
 			}
-            uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i)));
+            uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i),exchanger));
             
             // ¡CAMBIO AQUÍ! Usamos CustomButton con LIGHT_GRAY por defecto
             CustomButton btnPregunta = new CustomButton(

@@ -14,6 +14,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.event.*;
+import java.util.concurrent.*;
 
 public class Main
 {
@@ -40,6 +41,7 @@ public class Main
 		{			
 			server = new Server(10000);
 			cliente = new Cliente("1229948","127.0.0.1",10000);
+			Exchanger<String> exchanger = cliente.getExchange();
 			mainThread =  new Thread( server);			
 			secondThread =  new Thread( cliente);		
 			
@@ -49,12 +51,12 @@ public class Main
 			
 	
 			ExamDTO exa = new ExamDTO("ExamenA.json");
-			System.out.printf("%s",exa);	
+			//System.out.printf("%s",exa);	
 		
 		
 			SwingUtilities.invokeLater( () ->		
 			{
-				App app = new App(exa.getTitle(),exa);
+				App app = new App(exa.getTitle(),exa,exchanger);
 				
 			});
 			
