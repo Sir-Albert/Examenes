@@ -16,6 +16,7 @@ public class ClientHandler implements Runnable
 	private String matricula;
 	private String nombre;
     private BufferedReader in;
+
 	private ExamSubmissionDTO examSubmissionDTO;
 
     public ClientHandler(Socket socket,List<ClientHandler> clientes,List<ExamDTO> examenes) 
@@ -57,6 +58,7 @@ public class ClientHandler implements Runnable
 						nombre = array[1];
 					examSubmissionDTO.setStudentId(Long.parseLong(array[0]));
 					//SELECCIONAR EXAMEN
+					examSubmissionDTO.setExamId(examenes.get(0).getId());
 					response = "EXAM,"+examenes.get(0).toStringWithoutSpaces();
 					sendMessage(socket,response);	
 				}				
@@ -72,6 +74,12 @@ public class ClientHandler implements Runnable
 					response = PostHandler.procesar(this,message);
 					sendMessage(socket,response);					
 				}
+				else if( message.startsWith("ANSWER,"))
+				{					
+					String answer = message.replaceFirst("ANSWER,", "");
+					examSubmissionDTO.addAnswerDTO(answer);					
+					System.out.printf("\n EXAMEN \n"+examSubmissionDTO.toString());					
+				}			
 				else
 				{
 					System.out.println("\nRAW: "+message+"\n");	

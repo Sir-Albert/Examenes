@@ -193,6 +193,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
 			try{Thread.sleep(5000);}catch(Exception e){};
             try 
             {              
+				//RECIBIDO DE CLIENTE VERMENSAJES
 				examDTO = exchangerDTO.exchange(null);
 				if(examDTO != null)
 				{

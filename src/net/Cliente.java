@@ -87,8 +87,8 @@ public class Cliente implements Runnable
 						serverMessage = serverMessage.replaceFirst("EXAM,", "");
 						try
 						{
-							getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));
-							
+							//INTERCAMBIAR CON INICIO.java
+							getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));							
 							try{Thread.sleep(5000);}catch(Exception error){};
 						}catch(InterruptedException error){error.printStackTrace();}
 					}
@@ -128,9 +128,13 @@ public class Cliente implements Runnable
 						String username = message.replaceFirst("AUTH,", "");
 						String[] array = username.split(",",2);
 						this.username = array[0];
-						examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(array[0]));
-						
-					}			
+						examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(array[0]));						
+					}	
+					if( message.startsWith("ANSWER,"))
+					{					
+						String answer = message.replaceFirst("ANSWER,", "");
+						examSubmissionDTO.addAnswerDTO(answer);						
+					}						
 				} 
 				catch(InterruptedException exc) {
 					System.out.println(exc);

@@ -281,6 +281,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		try 
 		{
 			//INTERCAMBIAR BUFFER VACIO POR BUFFER CON ALGO.
+			ans = new String("ANSWER,"+ans);
 			String blank = exchanger.exchange(ans);
 		} 
 		catch(InterruptedException exc) {
