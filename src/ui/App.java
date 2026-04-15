@@ -34,12 +34,7 @@ public class App extends JFrame implements WindowListener
     {
         
         super(label);  		
-		
-		Thread secondThread = null;
-		cliente = new Cliente("1229948","127.0.0.1",10000);
-		secondThread =  new Thread( cliente);	
-		secondThread.start();	
-		this.exchanger = cliente.getExchange();
+		//conectar("127.0.0.1").start();
 		
 		setSize(1080, 720);
 		setMinimumSize(new Dimension(640, 480));
@@ -58,7 +53,21 @@ public class App extends JFrame implements WindowListener
 	
 	public Exchanger<String> getExchanger(){return this.exchanger;}
 	public Exchanger<ExamDTO> getExchangerDTO(){return cliente.getExchangeDTO();}
+	public Cliente getCliente(){return cliente;}
 	
+	public Thread conectar(String ip)
+	{		
+		return new Thread(() -> 
+        {	
+		Thread secondThread = null;
+		cliente = new Cliente("1229948",ip,10000);
+		secondThread =  new Thread( cliente);	
+		secondThread.start();	
+		exchanger = cliente.getExchange();	
+        try{Thread.sleep(5000);}catch(Exception e){};
+		
+		});
+	}
 	
 	/**
 	 * Crea el panel de Inicio y lo coloca en el contenedor principal.

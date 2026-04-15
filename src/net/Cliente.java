@@ -16,12 +16,15 @@ public class Cliente implements Runnable
 	private Socket socket;
 	private Exchanger<String> exchanger;
 	private Exchanger<ExamDTO> exchangerDTO;
+	private boolean trying;
 	
     public Cliente(String username,String serverAddress, int port)
     {
         this.serverAddress = serverAddress;
         this.port = port;
-        this.correr = true;
+        this.correr = false;
+        this.trying = true;
+		this.socket = null;
 		exchanger = new Exchanger<String>();	
 		exchangerDTO = new Exchanger<ExamDTO>();
     }
@@ -35,7 +38,7 @@ public class Cliente implements Runnable
              BufferedReader serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) 
         {
-            
+            this.correr = true;
             this.socket = socket;
             System.out.println("Conectado al servidor.");
                 
@@ -52,8 +55,15 @@ public class Cliente implements Runnable
         catch (IOException e) 
         {
             e.printStackTrace();
+			socket = null;
+			correr = false;
+			trying = false;
         }
     }
+	
+	public Socket getSocket(){return socket;}
+	public boolean getStatus(){return correr;}
+	public boolean getTrying(){return trying;}
 	
 	public Exchanger<String> getExchange(){return exchanger;}
 	public Exchanger<ExamDTO> getExchangeDTO(){return exchangerDTO;}

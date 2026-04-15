@@ -44,32 +44,32 @@ public class Main
 		}			
 		else if(args[0].equals("Cliente"))
 		{
-			cliente = new Cliente("1229948","127.0.0.1",10000);
-			mainThread = new Thread( cliente);
+			SwingUtilities.invokeLater( () ->		
+			{
+				App app = new App("EXAMEN");			
+			});		
+			while(true)
+			{					
+				try{Thread.sleep(5000);}catch(Exception e){e.printStackTrace();}
+			}	
 		}
 		else if(args[0].equals("Both"))
 		{			
 			server = new Server(10000);
 			mainThread =  new Thread( server);					
-			mainThread.start();		
-	
-			ExamDTO exa = new ExamDTO("ExamenA.json");	
-			
-			
+			mainThread.start();	
 			SwingUtilities.invokeLater( () ->		
 			{
-				App app = new App("EXAMEN");
-				//app.setupExamen(exa);				
-			});
-			
-		
+				App app = new App("EXAMEN");			
+			});		
 			while(true)
 			{					
 				try{Thread.sleep(5000);}catch(Exception e){e.printStackTrace();}
-			}		
-		}
-		
-		
+			}	
+				
+			
+				
+		}		
 		
 		
 		if(mainThread == null)
