@@ -1,0 +1,10 @@
+{
+  "examId": 1,
+  "studentId": 23,
+  "answers": [
+    {
+      "questionId": 102,
+      "selectedOptionId": 2002
+    }
+  ]
+}

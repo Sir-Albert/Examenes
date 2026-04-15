@@ -81,7 +81,7 @@ public class Cliente implements Runnable
                 //SE MUESTRA EL MENSAJE RECIBIDO EN EL CHAT
                 while ((serverMessage = serverIn.readLine()) != null ) 
 				{
-                    System.out.printf("\n SERVER RESPONDE: %s",serverMessage);
+                    //System.out.printf("\n SERVER RESPONDE: %s",serverMessage);
 					if(serverMessage.startsWith("EXAM,"))
 					{					
 						serverMessage = serverMessage.replaceFirst("EXAM,", "");

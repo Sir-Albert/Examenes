@@ -69,4 +69,47 @@ public class ExamSubmissionDTO
 		return json;
 	}
 	
+	
+	public static void to_file(String file,ExamSubmissionDTO examsubmissinDTO)
+    {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (FileWriter writer = new FileWriter(file)) 
+        {
+            //CONVERTIR LISTA A STRING JSON
+            String json = gson.toJson(examsubmissinDTO);
+            //GUARDAR STRING JSON EN EL ARCHIVO
+            writer.write(json);
+            //System.out.println("Objetos guardado como JSON en Usuario.json");
+        } catch (IOException e) 
+        {
+            System.out.println("ERROR AL SERIALIZAR JSON: "+examsubmissinDTO.getStudentId().toString());
+            e.printStackTrace();
+        }
+       
+    }
+    
+    public static ExamSubmissionDTO from_file(String file)
+    {
+        Gson gson = new Gson();
+		ExamSubmissionDTO tmp = null;
+        try (FileReader reader = new FileReader(file)) 
+        {          
+            //ESTABLECER EL TIPO DE OBJETO
+            Type ExamSubmissionDTOType = new TypeToken<ExamSubmissionDTO>() {}.getType();
+            //LEER EL OBJETO DEL ARCHIVO
+            tmp = gson.fromJson(reader, ExamSubmissionDTOType);
+            if(tmp!=null)
+            {                
+				return tmp;
+            }
+        } 
+        catch (IOException e) 
+        {
+            System.out.println("ERROR AL DESERIALIZAR JSON");
+            //e.printStackTrace();
+        }  
+		return null;
+    }
+	
 }
