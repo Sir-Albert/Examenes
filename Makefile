@@ -9,7 +9,7 @@ JAVA = "$(JAVAPATH)\java.exe"
 LIB = -cp lib/gson-2.13.1.jar
 LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
 build :
-	$(JAVAC) $(LIB) -d bin $(source)
+	$(JAVAC) $(LIB) -d bin $(source) 
 	@echo "Compilo Exitosamente!!!"
 run:
 	$(JAVA) $(LIBR) Main Both	

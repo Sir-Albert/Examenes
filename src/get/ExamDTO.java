@@ -4,6 +4,7 @@ package get;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import com.google.gson.JsonSyntaxException;
 import java.lang.reflect.Type;
 import java.io.*;
 
@@ -38,6 +39,33 @@ public class ExamDTO
 		return json;
 	}
 	
+	
+	public String toStringWithoutSpaces()
+	{
+		Gson gson = new Gson();
+        String json = gson.toJson(this);
+		return json;
+	}
+	
+	public static ExamDTO fromString(String exam)
+	{
+        Gson gson = new Gson();
+		ExamDTO temp = null;
+		try  
+        {          
+            //ESTABLECER EL TIPO DE OBJETO
+            Type examType = new TypeToken<ExamDTO>() {}.getType();
+            //LEER EL OBJETO DEL ARCHIVO
+            temp = gson.fromJson(exam, examType);			
+        } 
+        catch (JsonSyntaxException e) 
+        {
+            System.out.println("ERROR AL DESERIALIZAR EXAMDTO");
+            //e.printStackTrace();
+			return null;
+        }   
+		return temp;
+	}
 	
 	
 	
@@ -77,6 +105,7 @@ public class ExamDTO
 			}
 		}
 	}
+	
 	
 	    
     private void serializar_json()

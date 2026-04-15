@@ -1,6 +1,7 @@
 package ui;
 
 import get.*;
+import net.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.*;
@@ -12,14 +13,6 @@ import java.util.concurrent.*;
 
 public class App extends JFrame implements WindowListener
 {
-	/*
-    private UIQuestion panelPrincipal; 
-    private JPanel panelIzquierdo; 
-    private JPanel panelCentral;   
-    private JPanel contenedorBase; 
-    private ExamDTO examdto;
-    private List<UIQuestion> uiquestions;
-	*/
 	private UIQuestion panelPrincipal; 
     private JPanel panelIzquierdo; 
     private JPanel panelCentral;   
@@ -28,27 +21,77 @@ public class App extends JFrame implements WindowListener
     private List<UIQuestion> uiquestions;
     
     // --- NUEVAS VARIABLES DE NAVEGACIÓN GLOBAL ---
-    private int indiceActual = 0;
+    private int indiceActual = -1;
     private JButton btnAnterior;
     private JButton btnMarcar;
     private JButton btnCompleta;
     private JButton btnSiguiente;
 	private Exchanger<String> exchanger;
-    
-    public App(String label, ExamDTO examdto,Exchanger<String> exchanger)
+    private Inicio contenedorInicio;
+	private Cliente cliente;
+	
+    public App(String label)
     {
-        super(label);  
-		this.exchanger = exchanger;
-        setSize(1080,720);
-        setMinimumSize(new Dimension(640,480));
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
-        addWindowListener(this);
         
-        this.examdto = examdto;
+        super(label);  		
+		
+		Thread secondThread = null;
+		cliente = new Cliente("1229948","127.0.0.1",10000);
+		secondThread =  new Thread( cliente);	
+		secondThread.start();	
+		this.exchanger = cliente.getExchange();
+		
+		setSize(1080, 720);
+		setMinimumSize(new Dimension(640, 480));
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
+		addWindowListener(this);
+		
+		// Inicializamos el contenedor base con BorderLayout
+		contenedorBase = new JPanel(new BorderLayout());
+		
+		// Llamamos al método para configurar e insertar el panel de Inicio
+		setupInicio();
+
+		add(contenedorBase);
+		setVisible(true);
+    }
+	
+	public Exchanger<String> getExchanger(){return this.exchanger;}
+	public Exchanger<ExamDTO> getExchangerDTO(){return cliente.getExchangeDTO();}
+	
+	
+	/**
+	 * Crea el panel de Inicio y lo coloca en el contenedor principal.
+	 */
+	public void setupInicio() {
+		// 1. Instanciar el panel de inicio pasando esta instancia de App
+		this.contenedorInicio = new Inicio(this);
+		
+		// 2. Limpiar el contenedor base por si hay algo previo
+		contenedorBase.removeAll();
+		
+		// 3. Agregar el panel de inicio al centro
+		contenedorBase.add(contenedorInicio, BorderLayout.CENTER);
+		
+		// 4. Refrescar la interfaz
+		contenedorBase.revalidate();
+		contenedorBase.repaint();
+		
+		// 5. Opcional: Dar foco al campo de texto del login
+		this.contenedorInicio.defaultFocus();
+	}
+	
+	 /**
+	 * Configura toda la interfaz visual basada en la información del ExamDTO.
+	 * @param examdto El objeto con los datos del examen a cargar.
+	 */
+	public void setupExamen(ExamDTO examdto) {
+		this.examdto = examdto;
         List<QuestionDTO> questions = examdto.getQuestions();
         
-        contenedorBase = new JPanel(new BorderLayout());        
-        setContentPane(contenedorBase);
+		contenedorBase.removeAll();
+        //contenedorBase = new JPanel(new BorderLayout());        
+		setContentPane(contenedorBase);
         
         // ==========================================
         // 2. CREACIÓN DE LA BARRA SUPERIOR (Con Padding)
@@ -84,7 +127,6 @@ public class App extends JFrame implements WindowListener
 			}
             uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i),exchanger));
             
-            // ¡CAMBIO AQUÍ! Usamos CustomButton con LIGHT_GRAY por defecto
             CustomButton btnPregunta = new CustomButton(
                 String.valueOf(i + 1), 
                 new Font("Arial", Font.BOLD, 14), 
@@ -111,8 +153,6 @@ public class App extends JFrame implements WindowListener
             panelIzquierdo.add(btnPregunta);
         }
 		
-		// ... tu ciclo for donde agregas los botones termina justo arriba de esto ...
-
         // 1. CREAMOS EL SCROLLPANE Y LE QUITAMOS EL BORDE
         JScrollPane scrollIzquierdo = new JScrollPane(panelIzquierdo);
         scrollIzquierdo.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); 
@@ -143,13 +183,6 @@ public class App extends JFrame implements WindowListener
         gbcIzquierdo.insets = new Insets(10, 10, 10, 5); 
         
         panelCentral.add(wrapperIzquierdo, gbcIzquierdo);
-        
-        // =========================================================
-        // 4. CREACIÓN DEL PANEL DE BOTONES INFERIOR GLOBAL (Derecha)
-        // (Tu código de los botones de abajo sigue aquí de forma normal)
-        // =========================================================
-		
-		
         // =========================================================
         // 4. CREACIÓN DEL PANEL DE BOTONES INFERIOR GLOBAL (Derecha)
         // =========================================================
@@ -188,7 +221,9 @@ public class App extends JFrame implements WindowListener
         setQuestion(0);
         
         setVisible(true);
-    }
+		contenedorBase.revalidate();
+		contenedorBase.repaint();
+	}
      
    
 	public void setQuestion(int index)
@@ -197,7 +232,8 @@ public class App extends JFrame implements WindowListener
         {
             panelCentral.remove(panelPrincipal);
         }
-        
+        if(indiceActual == index)
+			return;
         indiceActual = index; // Guardamos dónde estamos parados
         
         panelPrincipal = uiquestions.get(index);

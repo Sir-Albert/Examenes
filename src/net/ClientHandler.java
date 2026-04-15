@@ -2,6 +2,7 @@
 package net;
 
 
+import get.*;
 import post.*;
 import java.io.*;
 import java.net.*;
@@ -10,15 +11,18 @@ import java.util.*;
 public class ClientHandler implements Runnable
 { 
     private List<ClientHandler> clientes;
+	private List<ExamDTO> examenes;
     private Socket socket;
 	private String matricula;
+	private String nombre;
     private BufferedReader in;
 	private ExamSubmissionDTO examSubmissionDTO;
 
-    public ClientHandler(Socket socket,List<ClientHandler> clientes) 
+    public ClientHandler(Socket socket,List<ClientHandler> clientes,List<ExamDTO> examenes) 
     {
-        this.clientes = clientes;
         this.socket = socket;
+        this.clientes = clientes;
+		this.examenes = examenes;
         this.matricula = "";
 		this.examSubmissionDTO = new ExamSubmissionDTO();
         try 
@@ -43,27 +47,34 @@ public class ClientHandler implements Runnable
 				response = null;
 				if( message.startsWith("AUTH,"))
 				{					
-					System.out.println(message);
+					System.out.printf("\n %s \n",message);
 					response = "AUTH recibido";
 					sendMessage(socket,response);	
-					String username = message.replaceFirst("AUTH,", "");					
-					examSubmissionDTO.setStudentId(Long.parseLong(username));
+					String username = message.replaceFirst("AUTH,", "");
+					String[] array = username.split(",",2);
+					matricula = array[0];
+					if(array.length>1)
+						nombre = array[1];
+					examSubmissionDTO.setStudentId(Long.parseLong(array[0]));
+					//SELECCIONAR EXAMEN
+					response = "EXAM,"+examenes.get(0).toStringWithoutSpaces();
+					sendMessage(socket,response);	
 				}				
                 else if(message.startsWith("GET,"))
                 {
-					System.out.println(message);
+					System.out.printf("\n %s \n",message);
 					response = GetHandler.procesar(this,message);
 					sendMessage(socket,response);	
                 }
 				else if(message.startsWith("POST,"))
 				{
-					System.out.println(message);
+					System.out.printf("\n %s \n",message);
 					response = PostHandler.procesar(this,message);
 					sendMessage(socket,response);					
 				}
 				else
 				{
-					System.out.println("RAW: "+message);	
+					System.out.println("\nRAW: "+message+"\n");	
 					examSubmissionDTO.addAnswerDTO(message);
 					System.out.printf("\n EXAMEN \n"+examSubmissionDTO.toString());
 					//response = PostHandler.procesar(this,message);

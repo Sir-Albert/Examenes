@@ -50,36 +50,23 @@ public class Main
 		else if(args[0].equals("Both"))
 		{			
 			server = new Server(10000);
-			cliente = new Cliente("1229948","127.0.0.1",10000);
-			Exchanger<String> exchanger = cliente.getExchange();
-			mainThread =  new Thread( server);			
-			secondThread =  new Thread( cliente);		
-			
-			
-			mainThread.start();
-			secondThread.start();			
-			
+			mainThread =  new Thread( server);					
+			mainThread.start();		
 	
-			ExamDTO exa = new ExamDTO("ExamenA.json");
-			//System.out.printf("%s",exa);	
-		
-		
+			ExamDTO exa = new ExamDTO("ExamenA.json");	
+			
+			
 			SwingUtilities.invokeLater( () ->		
 			{
-				App app = new App(exa.getTitle(),exa,exchanger);
-				
+				App app = new App("EXAMEN");
+				//app.setupExamen(exa);				
 			});
 			
-			
-			try
-			{
-				mainThread.join();
-				secondThread.join();
-			}
-			catch(InterruptedException error)
-			{
-				error.printStackTrace();
-			}					
+		
+			while(true)
+			{					
+				try{Thread.sleep(5000);}catch(Exception e){e.printStackTrace();}
+			}		
 		}
 		
 		

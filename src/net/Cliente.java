@@ -1,5 +1,6 @@
 package net;
 import post.*;
+import get.*;
 import java.util.*;
 import java.io.*;
 import java.net.*;
@@ -14,15 +15,15 @@ public class Cliente implements Runnable
 	private boolean correr;
 	private Socket socket;
 	private Exchanger<String> exchanger;
+	private Exchanger<ExamDTO> exchangerDTO;
 	
     public Cliente(String username,String serverAddress, int port)
     {
         this.serverAddress = serverAddress;
         this.port = port;
-		this.username = username;
         this.correr = true;
-		examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(username));
 		exchanger = new Exchanger<String>();	
+		exchangerDTO = new Exchanger<ExamDTO>();
     }
     
     public void run() 
@@ -37,16 +38,6 @@ public class Cliente implements Runnable
             
             this.socket = socket;
             System.out.println("Conectado al servidor.");
-            try
-            {                
-                //SE ENVIA AL SERVIDOR EL USERNAME				
-                out.println("AUTH,"+username);
-            }catch(Exception er)
-            {
-                correr= false;     
-                er.printStackTrace();               
-                try{socket.close();}catch(IOException f){}
-            }
                 
             // THREAD PARA LECTURA DE MENSAJES DEL SERVIDOR
             verMensajes(serverIn).start();
@@ -65,6 +56,7 @@ public class Cliente implements Runnable
     }
 	
 	public Exchanger<String> getExchange(){return exchanger;}
+	public Exchanger<ExamDTO> getExchangeDTO(){return exchangerDTO;}
     
 	
     private Thread verMensajes(BufferedReader param_serverIn)
@@ -78,7 +70,20 @@ public class Cliente implements Runnable
             {
                 //SE MUESTRA EL MENSAJE RECIBIDO EN EL CHAT
                 while ((serverMessage = serverIn.readLine()) != null ) 
-                    System.out.println(serverMessage);			
+				{
+                    System.out.printf("\n SERVER RESPONDE: %s",serverMessage);
+					if(serverMessage.startsWith("EXAM,"))
+					{					
+						serverMessage = serverMessage.replaceFirst("EXAM,", "");
+						try
+						{
+							getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));
+							
+							try{Thread.sleep(5000);}catch(Exception error){};
+						}catch(InterruptedException error){error.printStackTrace();}
+					}
+				}
+				
             } 
             catch (IOException e) 
             {
@@ -96,6 +101,7 @@ public class Cliente implements Runnable
             PrintWriter out = param_out;
             Scanner input = new Scanner(System.in);
             String userInput = null;
+			String message = null;
             //boolean correr = true;
             while(correr)
             {
@@ -105,6 +111,16 @@ public class Cliente implements Runnable
 				{
 					//INTERCAMBIAR BUFFER VACIO POR BUFFER CON ALGO.
 					userInput = exchanger.exchange(new String());
+					message = userInput;
+					
+					if( message.startsWith("AUTH,"))
+					{					
+						String username = message.replaceFirst("AUTH,", "");
+						String[] array = username.split(",",2);
+						this.username = array[0];
+						examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(array[0]));
+						
+					}			
 				} 
 				catch(InterruptedException exc) {
 					System.out.println(exc);

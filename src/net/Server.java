@@ -7,21 +7,22 @@ import java.util.concurrent.*;
 import java.io.*;
 import java.net.*;
 import java.util.*;
-
+import get.*;
 
 
 public class Server implements Runnable
 { 
 	//LISTA PARA ALMACENAR LOS CLIENTES CONECTADOS
     private static List<ClientHandler> clientes = new ArrayList<>();
+    private static List<ExamDTO> examenes = new ArrayList<>();
     private ServerSocket s_socket;
     private int port;
+	private ExamDTO exa;
 	
     public Server(int port)
     {
         this.port = port;
-	
-
+		examenes.add( new ExamDTO("ExamenA.json"));
     }
     
     public void run()
@@ -40,7 +41,7 @@ public class Server implements Runnable
                 Socket clientSocket = s_socket.accept();
 				clientSocket.setKeepAlive(false);
 				//CREAR MANEJADOR DE CLIENTE
-				tmp = new ClientHandler(clientSocket,clientes);	
+				tmp = new ClientHandler(clientSocket,clientes,examenes);	
 				//AGREGARLO A LA LISTA DE CLIENTES CONECTADOS
                 clientes.add(tmp);
                 System.out.println("Nuevo cliente conectado: " + clientSocket);
