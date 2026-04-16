@@ -1,0 +1,74 @@
+$assignedAccessConfiguration = @"
+<?xml version="1.0" encoding="utf-8"?>
+<AssignedAccessConfiguration xmlns="http://schemas.microsoft.com/AssignedAccess/2017/config" xmlns:rs5="http://schemas.microsoft.com/AssignedAccess/201810/config" xmlns:v4="http://schemas.microsoft.com/AssignedAccess/2021/config">
+  <Profiles>
+    <Profile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}">
+      <KioskModeApp v4:ClassicAppPath="%ProgramFiles%\Java\jdk-21\bin\java.exe" v4:ClassicAppArguments="-cp &quot;C:\0 Clases\Github\Examenes\lib\gson-2.13.1.jar&quot;;&quot;C:\0 Clases\Github\Examenes\bin&quot; Main Both" />
+      <v4:BreakoutSequence Key="Ctrl+Alt+Del" />
+    </Profile>
+  </Profiles>
+  <Configs>
+    <Config>
+      <Account>EXAMEN</Account>
+      <DefaultProfile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}" />
+    </Config>
+  </Configs>
+</AssignedAccessConfiguration>
+"@
+
+$namespaceName="root\cimv2\mdm\dmmap"
+$className="MDM_AssignedAccess"
+$obj = Get-CimInstance -Namespace $namespaceName -ClassName $className
+$obj.Configuration = [System.Net.WebUtility]::HtmlEncode($assignedAccessConfiguration)
+Set-CimInstance -CimInstance $obj
+
+
+
+$assignedAccessConfiguration = @"
+<?xml version="1.0" encoding="utf-8"?>
+<AssignedAccessConfiguration xmlns="http://schemas.microsoft.com/AssignedAccess/2017/config" xmlns:rs5="http://schemas.microsoft.com/AssignedAccess/201810/config" xmlns:v4="http://schemas.microsoft.com/AssignedAccess/2021/config">
+  <Profiles>
+    <Profile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}">
+      <KioskModeApp v4:ClassicAppPath="C:\Windows\System32\cmd.exe" v4:ClassicAppArguments="/c &quot;C:\Program Files\Java\jdk-21\bin\java.exe&quot; -cp &quot;C:\0 Clases\Github\Examenes\lib\gson-2.13.1.jar&quot;;&quot;C:\0 Clases\Github\Examenes\bin&quot; Main Both " />
+      <v4:BreakoutSequence Key="Ctrl+Alt+Del" />
+    </Profile>
+  </Profiles>
+  <Configs>
+    <Config>
+      <Account>EXAMEN</Account>
+      <DefaultProfile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}" />
+    </Config>
+  </Configs>
+</AssignedAccessConfiguration>
+"@
+$namespaceName="root\cimv2\mdm\dmmap"
+$className="MDM_AssignedAccess"
+$obj = Get-CimInstance -Namespace $namespaceName -ClassName $className
+$obj.Configuration = [System.Net.WebUtility]::HtmlEncode($assignedAccessConfiguration)
+Set-CimInstance -CimInstance $obj
+
+
+
+$assignedAccessConfiguration = @"
+<?xml version="1.0" encoding="utf-8"?>
+<AssignedAccessConfiguration xmlns="http://schemas.microsoft.com/AssignedAccess/2017/config" xmlns:rs5="http://schemas.microsoft.com/AssignedAccess/201810/config" xmlns:v4="http://schemas.microsoft.com/AssignedAccess/2021/config">
+  <Profiles>
+    <Profile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}">
+      <KioskModeApp v4:ClassicAppPath="C:\Windows\System32\cmd.exe" v4:ClassicAppArguments="/c &quot;C:\Users\EXAMEN\Documents\ejecutar.bat&quot;" />
+      <v4:BreakoutSequence Key="Ctrl+Shift+E" />
+    </Profile>
+  </Profiles>
+  <Configs>
+    <Config>
+      <Account>EXAMEN</Account>
+      <DefaultProfile Id="{EDB3036B-780D-487D-A375-69369D8A8F78}" />
+    </Config>
+  </Configs>
+</AssignedAccessConfiguration>
+"@
+
+$namespaceName="root\cimv2\mdm\dmmap"
+$className="MDM_AssignedAccess"
+$obj = Get-CimInstance -Namespace $namespaceName -ClassName $className
+$obj.Configuration = [System.Net.WebUtility]::HtmlEncode($assignedAccessConfiguration)
+Set-CimInstance -CimInstance $obj

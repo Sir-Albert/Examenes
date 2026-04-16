@@ -1,0 +1,98 @@
+{
+  "id": 2,
+  "title": "Examen B de Programación en Java",
+  "description": "Evaluación de conocimientos sobre Programación Orientada a Objetos y sintaxis básica.",
+  "questions": [
+    {
+      "id": 101,
+      "text": "¿Cuál de las siguientes palabras clave se utiliza para heredar de una clase en Java?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": 1001,
+          "text": "implements"
+        },
+        {
+          "id": 1002,
+          "text": "extends"
+        },
+        {
+          "id": 1003,
+          "text": "inherits"
+        },
+        {
+          "id": 1004,
+          "text": "super"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "text": "¿Qué interfaz estándar se debe implementar para que una clase pueda ser ejecutada como un hilo (Thread)?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": 2001,
+          "text": "Serializable"
+        },
+        {
+          "id": 2002,
+          "text": "Runnable"
+        },
+        {
+          "id": 2003,
+          "text": "Cloneable"
+        },
+        {
+          "id": 2004,
+          "text": "Threadable"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "text": "Explica brevemente con tus propias palabras cuál es la diferencia principal entre una Clase Abstracta y una Interfaz en Java.",
+      "type": "OPEN_ENDED",
+      "options": []
+    },
+	{
+      "id": 104,
+      "text": "Relaciona los siguientes conceptos de programación en Java con su palabra clave o definición correcta:",
+      "type": "MATCHING",
+	  "urlImage":"img/cat70.png",
+      "matchPairs": [
+        {
+          "id": 4001,
+          "statement": "Modificador que restringe el acceso para que solo sea visible dentro de la propia clase.",
+          "answer": "private"
+        },
+        {
+          "id": 4002,
+          "statement": "Palabra clave utilizada para que una clase herede de otra clase principal.",
+          "answer": "extends"
+        },
+        {
+          "id": 4003,
+          "statement": "Modificador que hace que una variable pertenezca a la clase y no a las instancias (objetos).",
+          "answer": "static"
+        },
+        {
+          "id": 4004,
+          "statement": "Tipo de dato primitivo que solo puede almacenar los valores true o false.",
+          "answer": "boolean"
+        },
+        {
+          "id": 4005,
+          "statement": "Mecanismo que permite a una clase tener múltiples métodos con el mismo nombre pero diferente firma (parámetros).",
+          "answer": "Sobrecarga (Overloading)"
+        }
+      ]
+    },
+	{
+      "id": 105,
+      "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple. Lee con atención cada enunciado antes de responder.",
+      "type": "INFO",
+	  "urlImage":"img/cat70.png"
+    }
+  ]
+}

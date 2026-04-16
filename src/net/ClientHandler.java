@@ -1,11 +1,13 @@
 
 package net;
 
-
+import ui.ServerUI;
 import get.*;
 import post.*;
 import java.io.*;
 import java.net.*;
+import java.util.concurrent.*;
+
 import java.util.*;
 
 public class ClientHandler implements Runnable
@@ -16,16 +18,53 @@ public class ClientHandler implements Runnable
 	private String matricula;
 	private String nombre;
     private BufferedReader in;
-
+	private ServerUI serverUI;
 	private ExamSubmissionDTO examSubmissionDTO;
+	private Exchanger<String> exchanger;
 
-    public ClientHandler(Socket socket,List<ClientHandler> clientes,List<ExamDTO> examenes) 
+    public ClientHandler(Socket socket,List<ClientHandler> clientes,List<ExamDTO> examenes,ServerUI serverUI) 
     {
         this.socket = socket;
         this.clientes = clientes;
+		this.serverUI = serverUI;
 		this.examenes = examenes;
         this.matricula = "";
+		this.nombre = "";
 		this.examSubmissionDTO = new ExamSubmissionDTO();
+		
+		this.exchanger = new Exchanger<String>(); // Inicializar el exchanger
+
+        // NUEVO: Hilo dedicado a escuchar al ServerUI mediante el Exchanger
+        new Thread(() -> {
+            try {
+                while (!this.socket.isClosed()) {
+                    // Se queda bloqueado aquí hasta que el ServerUI le mande un String
+                    String jsonExamen = this.exchanger.exchange(null); 
+                    if (jsonExamen != null) 
+					{
+						for(ExamDTO examen:examenes)
+						{
+							if( examen.getId().toString().equals(jsonExamen) )
+							{
+								
+								System.out.printf("\n EXAMEN %s",jsonExamen);
+								//sendMessage(this.socket, jsonExamen);
+								//SELECCIONAR EXAMEN
+								examSubmissionDTO.setExamId(examen.getId());
+								String response = "EXAM,"+examen.toStringWithoutSpaces();
+								sendMessage(socket,response);	
+							}
+						}
+                    }
+                }
+            } catch (InterruptedException e) {
+                System.out.println("Exchanger interrumpido para el cliente.");
+            }
+        }).start();
+		
+		
+		
+		
         try 
         {
             //SE CREA UN BUFFER PARA LA RECEPCION DE MENSAJES DEL SERVIDOR
@@ -56,11 +95,13 @@ public class ClientHandler implements Runnable
 					matricula = array[0];
 					if(array.length>1)
 						nombre = array[1];
+					
+					serverUI.actualizarTabla(clientes);
 					examSubmissionDTO.setStudentId(Long.parseLong(array[0]));
 					//SELECCIONAR EXAMEN
-					examSubmissionDTO.setExamId(examenes.get(0).getId());
-					response = "EXAM,"+examenes.get(0).toStringWithoutSpaces();
-					sendMessage(socket,response);	
+					//examSubmissionDTO.setExamId(examenes.get(0).getId());
+					//response = "EXAM,"+examenes.get(0).toStringWithoutSpaces();
+					//sendMessage(socket,response);	
 				}				
                 else if(message.startsWith("GET,"))
                 {
@@ -116,7 +157,7 @@ public class ClientHandler implements Runnable
 		}         
     }
 	
-	public Socket get_Socket()
+	public Socket getSocket()
 	{
 		return socket;
 	}
@@ -125,6 +166,18 @@ public class ClientHandler implements Runnable
 	{
 		return new String(matricula);
 	}
+	public String getMatricula()
+	{
+		return new String(matricula);
+	}	
+	public String getNombre()
+	{
+		return new String(nombre);
+	}
+	public Exchanger<String> getExchanger() {
+        return exchanger;
+    }
+	
 }
 
      
