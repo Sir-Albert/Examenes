@@ -6,6 +6,7 @@ source =  $(sourceGET) $(sourcePOST) $(sourceUI) $(sourceNET) $(wildcard src/*.j
 JAVAPATH = C:\Program Files\Java\jdk-21\bin
 JAVAC = "$(JAVAPATH)\javac.exe"
 JAVA = "$(JAVAPATH)\java.exe"
+JAR = "$(JAVAPATH)\jar.exe"
 LIB = -cp lib/gson-2.13.1.jar
 LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
 build :
@@ -17,6 +18,10 @@ run-server:
 	$(JAVA) $(LIBR) Main Server	
 run-cliente:
 	$(JAVA) $(LIBR) Main Cliente
+build-jar:
+	$(JAR) cvfm MyJar.jar manifest.txt -C bin/ .
+run-jar:
+	$(JAVA) -jar MyJar.jar Both
 push:
 	git status
 	git add .
