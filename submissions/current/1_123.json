@@ -5,6 +5,10 @@
     {
       "questionId": 101,
       "selectedOptionId": 1002
+    },
+    {
+      "questionId": 102,
+      "selectedOptionId": 2003
     }
   ]
 }

@@ -1,16 +1,14 @@
 {
   "examId": 1,
-  "studentId": 1229948,
+  "studentId": 1234,
   "answers": [
     {
       "questionId": 101,
       "selectedOptionId": 1002
     },
     {
-      "questionId": 104,
-      "matchingResponses": {
-        "4003": "static"
-      }
+      "questionId": 102,
+      "selectedOptionId": 2002
     }
   ]
 }

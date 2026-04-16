@@ -90,7 +90,16 @@ public class Cliente implements Runnable
 						try
 						{
 							//INTERCAMBIAR CON INICIO.java
-							getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));							
+							ExamPackage tmp =  ExamPackage.from_json(serverMessage);
+							if(tmp!=null)
+							{
+								ExamDTO dto = tmp.getExamDTO();
+								ExamSubmissionDTO sub = tmp.getExamSUB();
+								if(dto!=null)
+									getExchangeDTO().exchange(dto);	
+								
+							}
+							//getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));							
 							try{Thread.sleep(5000);}catch(Exception error){};
 						}catch(InterruptedException error){error.printStackTrace();}
 					}
