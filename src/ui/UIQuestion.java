@@ -35,6 +35,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     private GridBagConstraints gbc;
 	private AnswerDTO answer;
 	private QuestionType type;
+    private Long id;
 	
     private int estado = 0; // 0 = Default, 1 = Marcado, 2 = Completado
 	private JButton btn;
@@ -45,6 +46,9 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 	private ButtonGroup buttonGroup;
 	// Para guardar los ComboBoxes si en el futuro necesitas validar las respuestas
 	private List<JComboBox<String>> matchingComboBoxes; 
+	
+	private Map<Long, JRadioButton> radioButtonsMap;
+    private Map<Long, JComboBox<String>> matchingComboBoxesMap;
 	
     // BOTONES INFERIORES
     private JButton btnAnterior;
@@ -62,6 +66,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         gbc = new GridBagConstraints();
 
 		// ¡INICIALIZAR RESPUESTA!
+		this.id = questionDTO.getId();
         this.answer = new AnswerDTO();
         this.answer.setQuestionId(questionDTO.getId()); // Asumiendo que existe getId()
 		this.type = questionDTO.getType();
@@ -155,7 +160,12 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             
             // --- OPCIÓN MÚLTIPLE ---
             buttonGroup = new ButtonGroup(); 
-            List<OptionDTO> options = questionDTO.getOptions();
+			
+					
+            List<OptionDTO> options = questionDTO.getOptions();			
+			Collections.shuffle(options); // Revolver respuestas
+			
+			radioButtonsMap = new HashMap<>(); // ¡NUEVO! Inicializar mapa
             
             gbc.weighty = 0.0; 
             
@@ -177,7 +187,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 						sendAnswer(answer.toString());
                     });
                     buttonGroup.add(rb); 
-                    add(rb, gbc);        
+                    add(rb, gbc);   
+					radioButtonsMap.put(option.getId(), rb); // ¡NUEVO! Guardar en el mapa     
                     gbc.gridy++; 
 					i++;
                 }
@@ -193,6 +204,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             // --- RELACIÓN DE COLUMNAS (MATCHING) ---
             List<MatchPairDTO> matchPairs = questionDTO.getMatchPairs();
             matchingComboBoxes = new ArrayList<>();
+			matchingComboBoxesMap = new HashMap<>(); // ¡NUEVO! Inicializar mapa
             // ¡NUEVO! Preparar el mapa de respuestas para evitar NullPointerException
             answer.setMatchingResponses(new HashMap<>());
             if (matchPairs != null && !matchPairs.isEmpty()) 
@@ -253,6 +265,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     
                     // Guardamos la referencia por si ocupas evaluar la respuesta luego
                     matchingComboBoxes.add(comboBox);
+					matchingComboBoxesMap.put(pair.getId(), comboBox); // ¡NUEVO! Guardar en el mapa
                 }
                 
                 // Agregamos el subpanel al diseño principal
@@ -289,7 +302,52 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		}		
 	}
 	
+	public void cargarRespuesta(AnswerDTO respuestaGuardada) 
+    {
+        if (respuestaGuardada == null) return;
+
+        // Validación de seguridad: Asegurarnos de que el DTO corresponde a esta pregunta
+        if (!this.answer.getQuestionId().equals(respuestaGuardada.getQuestionId())) return;
+
+        // Actualizar el DTO interno de esta clase
+        this.answer = respuestaGuardada;
+
+        // Restaurar estado visual según el tipo de pregunta
+        if (type == QuestionType.OPEN_ENDED) 
+        {
+            if (textArea != null && respuestaGuardada.getTextResponse() != null) {
+                textArea.setText(respuestaGuardada.getTextResponse());
+            }
+        } 
+        else if (type == QuestionType.MULTIPLE_CHOICE) 
+        {
+            Long selectedId = respuestaGuardada.getSelectedOptionId();
+            if (selectedId != null && radioButtonsMap != null && radioButtonsMap.containsKey(selectedId)) {
+                // Selecciona visualmente el JRadioButton correspondiente
+                radioButtonsMap.get(selectedId).setSelected(true);
+            }
+        } 
+        else if (type == QuestionType.MATCHING) 
+        {
+            Map<Long, String> savedMatching = respuestaGuardada.getMatchingResponses();
+            if (savedMatching != null && matchingComboBoxesMap != null) {
+                
+                // Iterar sobre las respuestas guardadas e inyectarlas en sus ComboBox correspondientes
+                for (Map.Entry<Long, String> entry : savedMatching.entrySet()) {
+                    Long matchPairId = entry.getKey();
+                    String seleccionTexto = entry.getValue();
+
+                    if (matchingComboBoxesMap.containsKey(matchPairId)) {
+                        matchingComboBoxesMap.get(matchPairId).setSelectedItem(seleccionTexto);
+                    }
+                }
+            }
+        }
+    }
+	
     public QuestionType getType() { return type; }
+	public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
     
 	public void setButton(JButton btn){ this.btn = btn; }
     public JButton getButton(){ return btn; }

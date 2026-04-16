@@ -24,7 +24,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
     private JButton iniciar_btn;
     
     private Exchanger<String> exchanger;
-    private Exchanger<ExamDTO> exchangerDTO;
+    private Exchanger<ExamPackage> exchangerDTO;
     public GridBagConstraints gbc;
 
     public Inicio(App app) 
@@ -188,17 +188,17 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
     {
         return new Thread(() -> 
         {
-			ExamDTO examDTO = null;
+			ExamPackage ep = null;
 			
 			try{Thread.sleep(5000);}catch(Exception e){};
             try 
             {              
 				//RECIBIDO DE CLIENTE VERMENSAJES
-				examDTO = exchangerDTO.exchange(null);
-				if(examDTO != null)
+				ep = exchangerDTO.exchange(null);
+				if(ep != null)
 				{
 					System.out.printf("\n EXAMEN RECIBIDO");
-					app.setupExamen(examDTO);
+					app.setupExamen(ep);
 				}
             } 
             catch (InterruptedException e) 
@@ -261,7 +261,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
 			matricula_tf.requestFocus();
 			
 			this.exchanger = (Exchanger<String>) app.getExchanger();
-			this.exchangerDTO = (Exchanger<ExamDTO>) app.getExchangerDTO();
+			this.exchangerDTO = (Exchanger<ExamPackage>) app.getExchangerDTO();
 		});
 	}
 

@@ -17,7 +17,7 @@ public class Cliente implements Runnable
 	private boolean correr;
 	private Socket socket;
 	private Exchanger<String> exchanger;
-	private Exchanger<ExamDTO> exchangerDTO;
+	private Exchanger<ExamPackage> exchangerDTO;
 	private boolean trying;
 	
     public Cliente(String username,String serverAddress, int port)
@@ -28,7 +28,7 @@ public class Cliente implements Runnable
         this.trying = true;
 		this.socket = null;
 		exchanger = new Exchanger<String>();	
-		exchangerDTO = new Exchanger<ExamDTO>();
+		exchangerDTO = new Exchanger<ExamPackage>();
     }
     
     public void run() 
@@ -68,7 +68,7 @@ public class Cliente implements Runnable
 	public boolean getTrying(){return trying;}
 	
 	public Exchanger<String> getExchange(){return exchanger;}
-	public Exchanger<ExamDTO> getExchangeDTO(){return exchangerDTO;}
+	public Exchanger<ExamPackage> getExchangeDTO(){return exchangerDTO;}
     
 	
     private Thread verMensajes(BufferedReader param_serverIn)
@@ -96,7 +96,7 @@ public class Cliente implements Runnable
 								ExamDTO dto = tmp.getExamDTO();
 								ExamSubmissionDTO sub = tmp.getExamSUB();
 								if(dto!=null)
-									getExchangeDTO().exchange(dto);	
+									getExchangeDTO().exchange(tmp);	
 								
 							}
 							//getExchangeDTO().exchange( ExamDTO.fromString(serverMessage));							

@@ -1,6 +1,7 @@
 package ui;
 
 import get.*;
+import post.*;
 import net.*;
 import java.util.List;
 import java.util.ArrayList;
@@ -57,7 +58,7 @@ public class App extends JFrame implements WindowListener
     }
 	
 	public Exchanger<String> getExchanger(){return this.exchanger;}
-	public Exchanger<ExamDTO> getExchangerDTO(){return cliente.getExchangeDTO();}
+	public Exchanger<ExamPackage> getExchangerDTO(){return cliente.getExchangeDTO();}
 	public Cliente getCliente(){return cliente;}
 	
 	public Thread conectar(String ip)
@@ -99,8 +100,11 @@ public class App extends JFrame implements WindowListener
 	 * Configura toda la interfaz visual basada en la información del ExamDTO.
 	 * @param examdto El objeto con los datos del examen a cargar.
 	 */
-	public void setupExamen(ExamDTO examdto) {
-		this.examdto = examdto;
+	public void setupExamen(ExamPackage ep) {
+		ExamDTO examdto = ep.getExamDTO();
+		this.examdto = ep.getExamDTO();
+		
+		
         List<QuestionDTO> questions = examdto.getQuestions();
         
 		contenedorBase.removeAll();
@@ -178,7 +182,19 @@ public class App extends JFrame implements WindowListener
 				String temp = examdto.getQuestions().get(i).getText();
 				examdto.getQuestions().get(i).setText(String.valueOf(i + 1)+". "+temp);
 			}
-            uiquestions.add( new UIQuestion(this, examdto.getQuestions().get(i),exchanger));
+			UIQuestion tmp = new UIQuestion(this, examdto.getQuestions().get(i),exchanger);
+			if(ep.getExamSUB()!=null)
+			{
+				for(AnswerDTO answer: ep.getExamSUB().getAnswers())
+				{
+					if(tmp.getId() == answer.getQuestionId() )
+					{
+						tmp.cargarRespuesta(answer);
+						break;
+					}
+				}
+			}
+            uiquestions.add(tmp);
             
             CustomButton btnPregunta = new CustomButton(
                 String.valueOf(i + 1), 
