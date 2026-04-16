@@ -30,6 +30,11 @@ public class App extends JFrame implements WindowListener
     private Inicio contenedorInicio;
 	private Cliente cliente;
 	
+	// private JButton btnGuardar; // <--- ELIMINAR ESTA LÍNEA
+	//private JButton btnGuardar;
+	private JButton btnEnviar;
+	private JLabel lblInfoUsuario; // <--- AGREGAR ESTA LÍNEA
+	
     public App(String label)
     {
         
@@ -110,10 +115,21 @@ public class App extends JFrame implements WindowListener
         panelSuperior.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
         // Asumo que tienes una clase CustomButton en tu proyecto
-        JButton btnGuardar = new CustomButton("Guardar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
-        JButton btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
+        //btnGuardar = new CustomButton("Guardar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
+        btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         
-        panelSuperior.add(btnGuardar, BorderLayout.WEST); 
+		
+		String info = String.format("Examen ID: %d | Matrícula: %s | Usuario: %s", 
+					examdto.getId(), 
+					cliente.getMatricula(), // Asegúrate de tener este getter en Cliente
+					cliente.getNombre());   // O el campo que uses para el nombre
+		lblInfoUsuario = new JLabel(info);
+		lblInfoUsuario.setHorizontalAlignment(SwingConstants.CENTER);
+		lblInfoUsuario.setBorder(new EmptyBorder(10, 0, 10, 0));
+		lblInfoUsuario.setFont(new Font("Arial", Font.BOLD, 24));
+		actualizarDatosUsuario();
+		
+        panelSuperior.add(lblInfoUsuario, BorderLayout.WEST); 
         panelSuperior.add(btnEnviar, BorderLayout.EAST);  
         
         contenedorBase.add(panelSuperior, BorderLayout.NORTH);
@@ -278,6 +294,17 @@ public class App extends JFrame implements WindowListener
         
         panelPrincipal.defaultFocus();
     }
+	
+	public void actualizarDatosUsuario() 
+	{
+		if (examdto != null && cliente != null) {
+			String info = String.format("Examen ID: %d | Matrícula: %s | Usuario: %s", 
+                        examdto.getId(), 
+                        cliente.getMatricula(), // Asegúrate de tener este getter en Cliente
+                        cliente.getNombre());   // O el campo que uses para el nombre
+			lblInfoUsuario.setText(info);
+		}
+	}
     
     public void windowActivated(WindowEvent e){}
     public void windowClosed(WindowEvent e){System.out.printf("\nCERRANDO");}

@@ -90,7 +90,7 @@
     },
 	{
       "id": 105,
-      "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple. Lee con atención cada enunciado antes de responder.",
+      "text": "<h1>Sección 2: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple. Lee con atención cada enunciado antes de responder.",
       "type": "INFO",
 	  "urlImage":"img/cat70.png"
     }

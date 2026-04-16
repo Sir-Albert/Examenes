@@ -120,7 +120,7 @@ public class ClientHandler implements Runnable
 					String answer = message.replaceFirst("ANSWER,", "");
 					examSubmissionDTO.addAnswerDTO(answer);					
 					//System.out.printf("\n EXAMEN \n"+examSubmissionDTO.toString());
-					String path = "submissions/";
+					String path = "submissions/current/";
 					path = path+examSubmissionDTO.getExamId().toString();
 					path = path+"_"+examSubmissionDTO.getStudentId().toString()+".json";
 					ExamSubmissionDTO.to_file(path,examSubmissionDTO);					

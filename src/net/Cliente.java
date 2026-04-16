@@ -12,6 +12,8 @@ public class Cliente implements Runnable
     private String serverAddress;
     private int port;
     private String username;
+	private String matricula;
+	private String nombre;
 	private boolean correr;
 	private Socket socket;
 	private Exchanger<String> exchanger;
@@ -127,7 +129,8 @@ public class Cliente implements Runnable
 					{					
 						String username = message.replaceFirst("AUTH,", "");
 						String[] array = username.split(",",2);
-						this.username = array[0];
+						this.matricula = array[0];
+						this.nombre = array[1];
 						examSubmissionDTO = new ExamSubmissionDTO(Long.parseLong(array[0]));						
 					}	
 					if( message.startsWith("ANSWER,"))
@@ -145,5 +148,20 @@ public class Cliente implements Runnable
             }
         });
     }
+	
+	public String getMatricula(){return matricula;}
+	public String getNombre(){return nombre;}
+	
+	public void setCorrer(boolean correr) 
+	{
+		this.correr = correr;
+		if (!correr && socket != null) {
+			try {
+				socket.close();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
     
 }
