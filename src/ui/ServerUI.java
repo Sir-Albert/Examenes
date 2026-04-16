@@ -66,7 +66,8 @@ public class ServerUI extends JFrame {
 
     public void actualizarTabla(List<ClientHandler> clientes) {
         modelo.setRowCount(0); 
-        for (ClientHandler cliente : clientes) {
+       
+		for (ClientHandler cliente : clientes) {
             Object[] fila = {
                 cliente.getSocket().getInetAddress().getHostAddress(),
                 cliente.getMatricula(),

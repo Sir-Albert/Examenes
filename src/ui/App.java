@@ -117,6 +117,34 @@ public class App extends JFrame implements WindowListener
         // Asumo que tienes una clase CustomButton en tu proyecto
         //btnGuardar = new CustomButton("Guardar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
+		
+		btnEnviar.addActionListener(e -> {			
+			btnSiguiente.setEnabled(false);
+			btnAnterior.setEnabled(false);
+			// 1. Lógica para enviar el examen (tu código actual)
+			//enviarExamen(); 
+
+			// 2. Deshabilitar botones para evitar múltiples clics
+			lblInfoUsuario.setText("Examen enviado. La aplicación se cerrará en 10 segundos...");
+
+			// 3. Hilo para esperar 5 segundos y cerrar
+			new Thread(() -> {
+					try {
+						Thread.sleep(10000); // Espera 5000ms
+						
+						// Cerrar conexión del cliente
+						if (cliente != null) {
+							cliente.setCorrer(false); // Detiene el bucle del hilo
+							// Si tienes un método cliente.closeSocket(), llámalo aquí
+						}
+						
+						System.out.println("Conexión cerrada. Saliendo...");
+						System.exit(0); // Cierra la aplicación
+					} catch (InterruptedException ex) {
+						ex.printStackTrace();
+					}
+				}).start();			 
+		});		
         
 		
 		String info = String.format("Examen ID: %d | Matrícula: %s | Usuario: %s", 
@@ -127,8 +155,8 @@ public class App extends JFrame implements WindowListener
 		lblInfoUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 		lblInfoUsuario.setBorder(new EmptyBorder(10, 0, 10, 0));
 		lblInfoUsuario.setFont(new Font("Arial", Font.BOLD, 24));
-		actualizarDatosUsuario();
-		
+		lblInfoUsuario.setForeground(Color.WHITE);
+	
         panelSuperior.add(lblInfoUsuario, BorderLayout.WEST); 
         panelSuperior.add(btnEnviar, BorderLayout.EAST);  
         

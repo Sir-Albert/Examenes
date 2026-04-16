@@ -94,6 +94,10 @@ public class Cliente implements Runnable
 							try{Thread.sleep(5000);}catch(Exception error){};
 						}catch(InterruptedException error){error.printStackTrace();}
 					}
+					else if(serverMessage.startsWith("CHECK,"))
+					{
+						continue;
+					}
 				}
 				
             } 
@@ -155,7 +159,8 @@ public class Cliente implements Runnable
 	public void setCorrer(boolean correr) 
 	{
 		this.correr = correr;
-		if (!correr && socket != null) {
+		if (!correr && socket != null) 
+		{
 			try {
 				socket.close();
 			} catch (IOException e) {

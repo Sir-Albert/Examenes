@@ -63,6 +63,18 @@ public class ClientHandler implements Runnable
         }).start();
 		
 		
+		new Thread(() -> {        
+			while (!this.socket.isClosed()) 
+			{
+				//System.out.println("Revisando conexion" + socket);    
+				//sendMessage(this.socket,"CHECK,HOLA MUNDO");						
+				try{Thread.sleep(5000);}catch(Exception error){};					
+			}
+            try{socket.close();} catch (IOException f) {f.printStackTrace();}
+            System.out.println("Cliente desconectado: " + socket);    
+        }).start();
+		
+		
 		
 		
         try 
@@ -136,10 +148,13 @@ public class ClientHandler implements Runnable
             }
         } 
         catch (IOException e){
-            e.printStackTrace();
-            try{socket.close();} catch (IOException f) {}
+            //e.printStackTrace();
             System.out.println("Cliente desconectado: " + socket);
         }
+		finally
+		{			
+            try{socket.close();} catch (IOException f) {}
+		}
     }
 
     private void sendMessage(Socket sender, String response) 
