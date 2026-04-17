@@ -5,18 +5,17 @@ import java.util.List;
 public class QuestionDTO 
 {
     private Long id;
-    private Long points;
-    private String text; // Para MATCHING, esto puede ser la instrucción (Ej. "Relaciona las siguientes columnas")
+    private Long points; // Atributo para el valor de la pregunta
+    private String text; 
     private QuestionType type; 
     
-	
-	private String urlImage;
-	private String base64Image;
-	
-    private List<OptionDTO> options; // Irá vacío si es OPEN_ENDED o MATCHING
-    private List<MatchPairDTO> matchPairs; // NUEVO: Lista de pares para MATCHING
+    private String urlImage;
+    private String base64Image;
+    
+    private List<OptionDTO> options; 
+    private List<MatchPairDTO> matchPairs; 
 
-    // Getters y Setters...
+    // Getters y Setters actualizados
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 	
@@ -32,16 +31,12 @@ public class QuestionDTO
     public List<OptionDTO> getOptions() { return options; }
     public void setOptions(List<OptionDTO> options) { this.options = options; }
     
-    // NUEVOS GETTERS Y SETTERS
     public List<MatchPairDTO> getMatchPairs() { return matchPairs; }
     public void setMatchPairs(List<MatchPairDTO> matchPairs) { this.matchPairs = matchPairs; }
 	
-	// ¡NUEVOS GETTERS Y SETTERS PARA LA IMAGEN!
     public String getBase64Image() { return base64Image; }
     public void setBase64Image(String base64Image) { this.base64Image = base64Image; }
 	
-	
-	// ¡NUEVOS GETTERS Y SETTERS PARA LA IMAGEN!
     public String getUrlImage() { return urlImage; }
     public void setUrlImage(String urlImage) { this.urlImage = urlImage; }
 }

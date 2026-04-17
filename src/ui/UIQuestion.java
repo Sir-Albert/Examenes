@@ -11,7 +11,7 @@ import javax.swing.event.*;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
-
+import javax.swing.border.EmptyBorder;
 import post.AnswerDTO; // ¡NUEVO!
 import java.util.Map; // ¡NUEVO!
 import java.util.HashMap; // ¡NUEVO!
@@ -72,24 +72,39 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		this.type = questionDTO.getType();
 
         // Configuración base de GridBagConstraints
-        gbc.insets = new Insets(10, 10, 10, 10); // Márgenes
+        gbc.insets = new Insets(5, 5, 5, 5); // Márgenes
         fontTitle = new Font("Nuevo", Font.BOLD, 24);
         fontOptions = new Font("Nuevo", Font.PLAIN, 18);
-        
-       // ==========================================
-        // 1. TEXTO DE LA PREGUNTA (Instrucción General)
         // ==========================================
-        gbc.gridy = 0; 
-        gbc.gridx = 0; 
-        gbc.gridwidth = 1; 
-        gbc.weightx = 1.0; 
-        gbc.anchor = GridBagConstraints.NORTHWEST; 
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+		// 0. PUNTAJE DE LA PREGUNTA (Superior Derecha)
+		// ==========================================
+		gbc.gridy = 0; 
+		gbc.gridx = 0; 
+		gbc.gridwidth = 1; 
+		gbc.weightx = 1.0; 
+		gbc.anchor = GridBagConstraints.NORTHWEST; // Anclar a la esquina superior derecha
+		gbc.fill = GridBagConstraints.NONE;
 
-        question_text = new JLabel("<html>" + questionDTO.getText() + "</html>");
-        question_text.setFont(fontTitle);
-        add(question_text, gbc);
-        
+		// Obtener los puntos (si es nulo, mostrar 0)
+		Long pts = questionDTO.getPoints();
+		JLabel pointsLabel = new JLabel("Puntos: " + (pts != null ? pts : 0));
+		pointsLabel.setFont(new Font("SansSerif", Font.ITALIC, 16));
+		pointsLabel.setBorder(new EmptyBorder(5, 15, 5, 15));
+		pointsLabel.setForeground(Color.GRAY);
+		if(this.type != QuestionType.INFO)
+			add(pointsLabel, gbc);
+
+		// ==========================================
+		// 1. TEXTO DE LA PREGUNTA
+		// ==========================================
+		gbc.gridy = 1; // Bajamos a la siguiente fila para el texto
+		gbc.gridx = 0; 
+		gbc.anchor = GridBagConstraints.NORTHWEST; 
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+
+		question_text = new JLabel("<html>" + questionDTO.getText() + "</html>");
+		question_text.setFont(fontTitle);
+		add(question_text, gbc);
         // ==========================================
         // ¡NUEVO! IMAGEN DE LA PREGUNTA (Si existe)
         // ==========================================

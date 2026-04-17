@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": 101,
+	  "points": 2,
       "text": "¿Cuál de las siguientes palabras clave se utiliza para heredar de una clase en Java?",
       "type": "MULTIPLE_CHOICE",
       "options": [
@@ -28,6 +29,7 @@
     },
     {
       "id": 102,
+	  "points": 2,
       "text": "¿Qué interfaz estándar se debe implementar para que una clase pueda ser ejecutada como un hilo (Thread)?",
       "type": "MULTIPLE_CHOICE",
       "options": [
