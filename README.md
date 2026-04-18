@@ -33,3 +33,7 @@ exit
 ```
 
 Asegurarse que el archivo MyJar.jar tenga permisos de lectura y ejecución para cualquier usuario.
+
+```
+icacls "C:\Examenes\MyJar.jar" /grant Everyone:(M)
+```

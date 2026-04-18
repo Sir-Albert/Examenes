@@ -10,6 +10,7 @@ JAVAW = "$(JAVAPATH)\javaw.exe"
 JAR = "$(JAVAPATH)\jar.exe"
 LIB = -cp lib/gson-2.13.1.jar
 LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
+
 build :
 	$(JAVAC) $(LIB) -d bin $(source) 
 	@echo "Compilo Exitosamente!!!"
@@ -20,8 +21,6 @@ run-server:
 	$(JAVA) $(LIBR) Main Server	
 run-cliente:
 	$(JAVA) $(LIBR) Main Cliente
-test:
-	$(JAVAW) -jar MyJar.jar Cliente
 run-jar:
 	$(JAVA) -jar MyJar.jar Both
 push:

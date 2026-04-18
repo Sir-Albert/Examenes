@@ -1,4 +1,5 @@
-@echo off
-cd /d "C:\Examenes"  ::<--- EDITAR ESTA RUTA
+
+cd "C:\Examenes"  
+::<--- RUTA DE ARRIBA
 start javaw -jar MyJar.jar Cliente
 exit
