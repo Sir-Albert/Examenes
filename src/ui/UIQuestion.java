@@ -56,6 +56,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
     private JButton btnCompleta;
     private JButton btnSiguiente;
 	private Exchanger<String> exchanger;
+	private javax.swing.Timer inactivityTimer;
 	
     public UIQuestion(App app, QuestionDTO questionDTO,Exchanger<String> exchanger)
     {
@@ -142,7 +143,14 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         
         if (questionDTO.getType() == QuestionType.OPEN_ENDED) 
 		{
-            
+			// Configurar el Timer: 5000ms = 5 segundos
+			inactivityTimer = new javax.swing.Timer(5000, e -> {
+				//System.out.println("El usuario no ha editado por 5 segundos. Guardando estado...");
+				// Aquí puedes llamar a tu lógica de guardado o validación
+				actualizarRespuestaAbierta(); 
+				
+			});
+			inactivityTimer.setRepeats(false); // Importante: que solo se ejecute una vez al expirar
             // --- PREGUNTA ABIERTA ---
             textArea = new JTextArea(10, 30); 
             textArea.setFont(fontOptions);
@@ -152,15 +160,17 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 			
 			// ¡NUEVO! Escuchar cada vez que el usuario teclea algo
             textArea.getDocument().addDocumentListener(new DocumentListener() {
-                public void changedUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
-                public void removeUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
-                public void insertUpdate(DocumentEvent e) { actualizarRespuestaAbierta(); }
-
-                private void actualizarRespuestaAbierta() {
-                    answer.setTextResponse(textArea.getText());
-                    //System.out.println(answer.toString());					
-					sendAnswer(answer.toString());
-                }
+                public void changedUpdate(DocumentEvent e) { reiniciarTimer(); }
+                public void removeUpdate(DocumentEvent e) { reiniciarTimer(); }
+                public void insertUpdate(DocumentEvent e) { reiniciarTimer(); }
+				
+				private void reiniciarTimer() {
+					if (inactivityTimer.isRunning()) {
+						inactivityTimer.restart(); // Si ya estaba contando, vuelve a empezar
+					} else {
+						inactivityTimer.start(); // Si estaba detenido, inicia el conteo
+					}
+				}
             });
             
             scrollPane = new JScrollPane(textArea);
@@ -301,6 +311,14 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             gbc.weighty = 1.0;
             add(new JPanel(), gbc);
         }		
+	}
+	
+	
+
+	private void actualizarRespuestaAbierta() {
+		answer.setTextResponse(textArea.getText());
+		//System.out.println(answer.toString());					
+		sendAnswer(answer.toString());
 	}
 	
 	

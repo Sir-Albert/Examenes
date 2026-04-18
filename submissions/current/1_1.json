@@ -1,0 +1,10 @@
+{
+  "examId": 1,
+  "studentId": 1,
+  "answers": [
+    {
+      "questionId": 103,
+      "textResponse": "Vamos a editar el siguiente texto"
+    }
+  ]
+}

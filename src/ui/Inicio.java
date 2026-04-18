@@ -226,7 +226,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
 			while( app.getCliente()==null || (app.getCliente()!=null  && app.getCliente().getTrying()==true  && app.getCliente().getStatus()==false ))
 			{
 				//NOTHING
-				System.out.printf(",");
+				//System.out.printf(",");
 				try{Thread.sleep(2000);}catch(Exception e){};
 			}
 			if(app.getCliente().getStatus()==false)
@@ -246,7 +246,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
 			while( app.getCliente()==null || (app.getCliente()!=null  && app.getCliente().getStatus()==false ))
 			{
 				//NOTHING
-				System.out.printf(".");
+				//System.out.printf(".");
 				try{Thread.sleep(2000);}catch(Exception e){};
 			}
 			ip_tf.setEnabled(false);
