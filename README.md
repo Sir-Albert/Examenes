@@ -31,3 +31,5 @@ cd "C:\0 Clases\Github\Examenes"  ::<--- EDITAR ESTA RUTA
 start javaw -jar MyJar.jar Cliente
 exit
 ```
+
+Asegurarse que el archivo MyJar.jar tenga permisos de lectura y ejecución para cualquier usuario.
