@@ -13,6 +13,7 @@ LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
 build :
 	$(JAVAC) $(LIB) -d bin $(source) 
 	@echo "Compilo Exitosamente!!!"
+	$(JAR) cvfm MyJar.jar manifest.txt -C bin/ .
 run:
 	$(JAVA) $(LIBR) Main Both	
 run-server:
@@ -21,8 +22,6 @@ run-cliente:
 	$(JAVA) $(LIBR) Main Cliente
 test:
 	$(JAVAW) -jar MyJar.jar Cliente
-build-jar:
-	$(JAR) cvfm MyJar.jar manifest.txt -C bin/ .
 run-jar:
 	$(JAVA) -jar MyJar.jar Both
 push:
