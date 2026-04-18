@@ -1,3 +1,3 @@
 Main-Class: Main
 Class-Path: lib/gson-2.13.1.jar
-Comment: Esta linea es ignorada por Java pero util para nosotros
+Comment: Esta linea es ignorada
