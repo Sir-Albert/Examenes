@@ -15,123 +15,117 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
     private Font fontB;
     
     // Botón de salir
-    private JButton salir_btn;
+    private CustomButton salir_btn;
     
     // Campos de conexión
     private JTextField ip_tf;
-    private JButton conectar_btn;
+    private CustomButton conectar_btn;
     
     // Campos de usuario
     private JTextField matricula_tf;
     private JTextField nombre_tf;
     private JLabel estado_lb; 
-    private JButton iniciar_btn;
+    private CustomButton iniciar_btn;
     
     private Exchanger<String> exchanger;
     private Exchanger<ExamPackage> exchangerDTO;
     public GridBagConstraints gbc;
 
-    public Inicio(App app) 
+public Inicio(App app) 
     {
         super();
         this.app = app;
-        setLayout(new GridBagLayout());
-        setBackground( new Color(0,114,62));
-        gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(10, 10, 10, 10);
+        
+        // 1. Configuración del layout principal
+        setLayout(new BorderLayout());
+        //setBackground(new Color(0, 114, 62)); // Mantenemos el color original
         
         font = new Font("Arial", Font.PLAIN, 28);
         fontB = new Font("Arial", Font.BOLD, 28);
         JLabel temp;
 
-        // --- 0. BOTÓN DE SALIR (ARRIBA IZQUIERDA) ---
-        salir_btn = new CustomButton("Salir",new Font("Arial", Font.BOLD, 28),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
-        salir_btn.setToolTipText("Cerrar aplicación");
+        // --- PANEL SUPERIOR (Estado y Salir) ---
+        JPanel pnlSuperior = new JPanel(new BorderLayout());
+        pnlSuperior.setOpaque(false); // Para que se vea el fondo verde de Inicio
+        pnlSuperior.setBorder(new javax.swing.border.EmptyBorder(10, 20, 10, 10));
+
+        estado_lb = new JLabel("NO CONECTADO", SwingConstants.CENTER);
+        estado_lb.setFont(new Font("Arial", Font.BOLD, 20));
+        estado_lb.setForeground(Color.RED);
+
+        // Mantenemos exactamente los mismos parámetros del botón salir
+        salir_btn = new CustomButton("X", new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         salir_btn.setActionCommand("SALIR");
         salir_btn.addActionListener(this);
+
+        pnlSuperior.add(estado_lb, BorderLayout.CENTER);
+        pnlSuperior.add(salir_btn, BorderLayout.EAST);
+
+        // --- PANEL CENTRAL (Formulario) ---
+        JPanel pnlCentral = new JPanel(new GridBagLayout());
+        pnlCentral.setOpaque(false);
         
-        gbc.gridy = 0;
-        gbc.gridx = 0;
-        gbc.gridwidth = 1;
-        gbc.anchor = GridBagConstraints.NORTHEAST; // Pegarlo a la esquina superior izquierda
-        gbc.fill = GridBagConstraints.NONE; // Evitar que se estire
-        add(salir_btn, gbc);
-
-        // Restaurar el fill y el anchor para los demás componentes
+        gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.insets = new Insets(10, 10, 10, 10);
 
-        // --- 1. FILA DE ESTADO ---
-        estado_lb = new JLabel("NO CONECTADO", SwingConstants.CENTER);
-        estado_lb.setFont(new Font("Arial", Font.BOLD, 30));
-        estado_lb.setForeground(Color.RED);
-		estado_lb.setBackground(new Color(223,151,23));
-		estado_lb.setOpaque(true);
-        gbc.gridy = 1; // Bajamos a la fila 1
-        gbc.gridx = 0;
-        gbc.gridwidth = 2;
-        add(estado_lb, gbc);
-
-        // --- 2. SECCIÓN DE CONEXIÓN IP ---
-        gbc.gridwidth = 1;
+        // Dirección IP
         temp = new JLabel("Dirección IP:");
         temp.setFont(fontB);
-        gbc.gridy = 2; // Bajamos a la fila 2
-        gbc.gridx = 0;
-        add(temp, gbc);
+        temp.setForeground(Color.BLACK);
+        gbc.gridy = 0; gbc.gridx = 0; gbc.gridwidth = 1;
+        pnlCentral.add(temp, gbc);
 
-        ip_tf = new JTextField("127.0.0.1", 20); // Valor por defecto
+        ip_tf = new JTextField("127.0.0.1", 15);
         ip_tf.setFont(font);
         gbc.gridx = 1;
-        add(ip_tf, gbc);
+        pnlCentral.add(ip_tf, gbc);
 
-        conectar_btn = new CustomButton("Conectar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
-        conectar_btn.setFont(fontB);
+        // Botón Conectar (Mismos colores originales)
+        conectar_btn = new CustomButton("Conectar", fontB,new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         conectar_btn.setActionCommand("CONECTAR");
         conectar_btn.addActionListener(this);
-        gbc.gridy = 3; // Fila 3
-        gbc.gridx = 0;
-        gbc.gridwidth = 2;
-        add(conectar_btn, gbc);
+        gbc.gridy = 1; gbc.gridx = 0; gbc.gridwidth = 2;
+        pnlCentral.add(conectar_btn, gbc);
 
-        // --- 3. SECCIÓN DE USUARIO ---
+        // Matrícula
         gbc.gridwidth = 1;
         temp = new JLabel("Matrícula:");
         temp.setFont(fontB);
-        gbc.gridy = 4; // Fila 4
-        gbc.gridx = 0;
-        add(temp, gbc);
+        temp.setForeground(Color.BLACK);
+        gbc.gridy = 2; gbc.gridx = 0;
+        pnlCentral.add(temp, gbc);
 
-        matricula_tf = new JTextField(20);
+        matricula_tf = new JTextField(15);
         matricula_tf.setFont(font);
         matricula_tf.setEnabled(false);
         gbc.gridx = 1;
-        add(matricula_tf, gbc);
+        pnlCentral.add(matricula_tf, gbc);
 
+        // Nombre
         temp = new JLabel("Nombre:");
         temp.setFont(fontB);
-        gbc.gridy = 5; // Fila 5
-        gbc.gridx = 0;
-        add(temp, gbc);
+        temp.setForeground(Color.BLACK);
+        gbc.gridy = 3; gbc.gridx = 0;
+        pnlCentral.add(temp, gbc);
 
-        nombre_tf = new JTextField(20);
+        nombre_tf = new JTextField(15);
         nombre_tf.setFont(font);
-        nombre_tf.setEnabled(false); 
+        nombre_tf.setEnabled(false);
         gbc.gridx = 1;
-        add(nombre_tf, gbc);
+        pnlCentral.add(nombre_tf, gbc);
 
-        // --- 4. BOTÓN SOLICITAR ---
-        iniciar_btn  = new CustomButton("Solicitar Examen",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
-        iniciar_btn.setFont(fontB);
+        // Botón Solicitar Examen (Mismos colores originales)
+        iniciar_btn = new CustomButton("Solicitar Examen", fontB,new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         iniciar_btn.setActionCommand("SOLICITAR");
         iniciar_btn.addActionListener(this);
-        iniciar_btn.setEnabled(false); 
-        
-        gbc.gridy = 6; // Fila 6
-        gbc.gridx = 0;
-        gbc.gridwidth = 2; 
-        add(iniciar_btn, gbc);
+        iniciar_btn.setEnabled(false);
+        gbc.gridy = 4; gbc.gridx = 0; gbc.gridwidth = 2;
+        pnlCentral.add(iniciar_btn, gbc);
+
+        // 2. Ensamblaje final
+        add(pnlSuperior, BorderLayout.NORTH);
+        add(pnlCentral, BorderLayout.CENTER);
         
         revisarConexion().start();
     }
