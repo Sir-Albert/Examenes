@@ -88,7 +88,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		gbc.fill = GridBagConstraints.NONE;
 
 		// Obtener los puntos (si es nulo, mostrar 0)
-		Long pts = questionDTO.getPoints();
+		Double pts = questionDTO.getPoints();
 		JLabel pointsLabel = new JLabel("Puntos: " + (pts != null ? pts : 0));
 		pointsLabel.setFont(new Font("SansSerif", Font.ITALIC, 16));
 		pointsLabel.setBorder(new EmptyBorder(5, 15, 5, 15));

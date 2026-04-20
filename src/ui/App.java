@@ -186,9 +186,8 @@ public class App extends JFrame implements WindowListener
 			}
 		});		
         
-		
-		String info = String.format("Examen ID: %d | Matrícula: %s | Usuario: %s", 
-					examdto.getId(), 
+		String info = String.format("Examen: %s | Matrícula: %s | Usuario: %s", 
+					examdto.getTitle(), 
 					cliente.getMatricula(), // Asegúrate de tener este getter en Cliente
 					cliente.getNombre());   // O el campo que uses para el nombre
 		lblInfoUsuario = new JLabel(info);

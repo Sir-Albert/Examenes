@@ -5,7 +5,7 @@ import java.util.List;
 public class QuestionDTO 
 {
     private Long id;
-    private Long points; // Atributo para el valor de la pregunta
+    private Double points; // Atributo para el valor de la pregunta
     private String text; 
     private QuestionType type; 
     
@@ -25,8 +25,8 @@ public class QuestionDTO
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 	
-    public Long getPoints() { return points; }
-    public void setPoints(Long points) { this.points = points; }
+    public Double getPoints() { return points; }
+    public void setPoints(Double points) { this.points = points; }
     
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }

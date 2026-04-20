@@ -1,16 +1,16 @@
 {
   "id": 3,
-  "title": "Examen C de Programación en Java",
-  "description": "Evaluación de conocimientos sobre Programación Orientada a Objetos y sintaxis básica.",
+  "title": "Parcial 2 de Lenguaje C Tipo A",
+  "description": "Evaluación de conocimientos sobre Lenguaje C",
   "questions": [
 	{
 	  "id": 100,
-	  "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple. Lee con atención cada enunciado antes de responder.",
+	  "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple, de relación y abiertas. Lee con atención cada enunciado antes de responder.",
 	  "type": "INFO",
-	  "urlImage":"img/cat70.png"
 	},
     {
       "id": 101,
+	  "points": 2.5,
       "text": "¿Cuál de las siguientes palabras clave se utiliza para heredar de una clase en Java?",
       "type": "MULTIPLE_CHOICE",
       "options": [
