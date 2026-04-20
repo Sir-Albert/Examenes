@@ -140,49 +140,54 @@ public class App extends JFrame implements WindowListener
         btnEnviar = new CustomButton("Enviar",new Font("Arial", Font.BOLD, 20),new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
 		
 		btnEnviar.addActionListener(e -> {	
-			int confirmacion = JOptionPane.showConfirmDialog(this,
-                "¿Estás seguro que deseas terminar y enviar el examen?",
-                "Confirmar salida",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
-                
-            if (confirmacion == JOptionPane.YES_OPTION) 
-			{
-				btnSiguiente.setEnabled(false);
-				btnAnterior.setEnabled(false);
-				btnEnviar.setEnabled(false);
-				btnMarcar.setEnabled(false);
-				btnCompleta.setEnabled(false);
-				for(UIQuestion temUIQ:uiquestions)
-				{
-					temUIQ.deshabilitarUI();
-				}
+		
+			SwingUtilities.invokeLater(() -> {
+				int confirmacion = JOptionPane.showConfirmDialog(this,
+						"¿Estás seguro que deseas terminar y enviar el examen?",
+						"Confirmar salida",
+						JOptionPane.YES_NO_OPTION,
+						JOptionPane.WARNING_MESSAGE);
 
-				// 3. Hilo para esperar 5 segundos y cerrar
-				new Thread(() -> {
-						try {
-							int i = 10;
-							while(i>0)
-							{
-								lblInfoUsuario.setText("Examen enviado. La aplicación se cerrará en "+Integer.toString(i)+" segundos...");
-								Thread.sleep(1000); // Espera 10000ms
-								i--;
-							}
-							
-							// Cerrar conexión del cliente
-							if (cliente != null) {
-								cliente.setCorrer(false); // Detiene el bucle del hilo
-								// Si tienes un método cliente.closeSocket(), llámalo aquí
-							}
-							
-							System.out.println("Conexión cerrada. Saliendo...");
-							setupInicio();
-							//System.exit(0); // Cierra la aplicación
-						} catch (InterruptedException ex) {
-							ex.printStackTrace();
+			       if (confirmacion == JOptionPane.YES_OPTION) 
+					{
+						btnSiguiente.setEnabled(false);
+						btnAnterior.setEnabled(false);
+						btnEnviar.setEnabled(false);
+						btnMarcar.setEnabled(false);
+						btnCompleta.setEnabled(false);
+						for(UIQuestion temUIQ:uiquestions)
+						{
+							temUIQ.deshabilitarUI();
 						}
-					}).start();		
-			}
+
+						// 3. Hilo para esperar 5 segundos y cerrar
+						new Thread(() -> {
+								try {
+									int i = 10;
+									while(i>0)
+									{
+										lblInfoUsuario.setText("Examen enviado. La aplicación se cerrará en "+Integer.toString(i)+" segundos...");
+										Thread.sleep(1000); // Espera 10000ms
+										i--;
+									}
+									
+									// Cerrar conexión del cliente
+									if (cliente != null) {
+										cliente.setCorrer(false); // Detiene el bucle del hilo
+										// Si tienes un método cliente.closeSocket(), llámalo aquí
+									}
+									
+									System.out.println("Conexión cerrada. Saliendo...");
+									setupInicio();
+									//System.exit(0); // Cierra la aplicación
+								} catch (InterruptedException ex) {
+									ex.printStackTrace();
+								}
+							}).start();		
+					}
+			});
+                
+     
 		});		
         
 		String info = String.format("Examen: %s | Matrícula: %s | Usuario: %s", 

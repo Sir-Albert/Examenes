@@ -1,0 +1,28 @@
+{
+  "examId": 1,
+  "studentId": 1298664,
+  "answers": [
+    {
+      "questionId": 101,
+      "selectedOptionId": 1002
+    },
+    {
+      "questionId": 102,
+      "selectedOptionId": 2001
+    },
+    {
+      "questionId": 103,
+      "textResponse": "asdfadsf"
+    },
+    {
+      "questionId": 104,
+      "matchingResponses": {
+        "4001": "boolean",
+        "4002": "boolean",
+        "4003": "boolean",
+        "4004": "boolean",
+        "4005": "boolean"
+      }
+    }
+  ]
+}
