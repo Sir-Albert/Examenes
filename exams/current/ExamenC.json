@@ -6,7 +6,7 @@
 	{
 	  "id": 100,
 	  "text": "<h1>Sección 1: Introducción</h1><br>Bienvenido al examen. En las siguientes diapositivas encontrarás preguntas de opción múltiple, de relación y abiertas. Lee con atención cada enunciado antes de responder.",
-	  "type": "INFO",
+	  "type": "INFO"
 	},
     {
       "id": 101,

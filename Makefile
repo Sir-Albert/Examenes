@@ -1,8 +1,7 @@
-sourceGET = $(wildcard src/get/*.java)
-sourcePOST = $(wildcard src/post/*.java)
-sourceUI = $(wildcard src/ui/*.java)
-sourceNET = $(wildcard src/net/*.java)
-source =  $(sourceGET) $(sourcePOST) $(sourceUI) $(sourceNET) $(wildcard src/*.java)
+sourceDATA = $(wildcard src/data/exam/*.java) $(wildcard src/data/submission/*.java)
+sourceCLIENTE = $(wildcard src/cliente/*.java) $(wildcard src/cliente/ui/*.java)
+sourceSERVER = $(wildcard src/server/*.java) $(wildcard src/server/ui/*.java)
+source =  $(sourceDATA) $(sourceCLIENTE) $(sourceSERVER)   $(wildcard src/*.java)
 JAVAPATH = C:\Program Files\Java\jdk-21\bin
 JAVAC = "$(JAVAPATH)\javac.exe"
 JAVA = "$(JAVAPATH)\java.exe"

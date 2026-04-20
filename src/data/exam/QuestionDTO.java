@@ -1,4 +1,4 @@
-package get;
+package data.exam;
 
 import java.util.List;
 

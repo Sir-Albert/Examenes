@@ -1,8 +1,7 @@
-package ui;
-
-import get.*;
-import post.*;
-import net.*;
+package cliente.ui;
+import cliente.*;
+import data.submission.*;
+import data.exam.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.*;

@@ -1,5 +1,4 @@
-
-package get;
+package data.exam;
 
 public class OptionDTO {
     private Long id;

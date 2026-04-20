@@ -1,9 +1,9 @@
 
-package net;
+package server;
 
-import ui.ServerUI;
-import get.*;
-import post.*;
+import data.exam.*;
+import data.submission.*;
+import server.ui.*;
 import java.io.*;
 import java.net.*;
 import java.util.concurrent.*;
@@ -71,20 +71,13 @@ public class ClientHandler implements Runnable
 							{
 								if( examen.getId().toString().equals(jsonExamen) )
 								{
-									//SELECCIONAR EXAMEN
-									/*
-									examSubmissionDTO.setExamId(examen.getId());
-									String response = "EXAM,"+examen.toStringWithoutSpaces();
-									sendMessage(socket,response);	
-									*/
 									examSubmissionDTO.setExamId(examen.getId());
 									ExamPackage ep = new ExamPackage(examen,null);
 									String response = "EXAM,"+ExamPackage.to_json(ep);
 									sendMessage(socket,response);	
 									break;
 								}
-							}
-							
+							}							
 						}
                     }
                 }

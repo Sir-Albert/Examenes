@@ -1,4 +1,4 @@
-package post;
+package data.submission;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

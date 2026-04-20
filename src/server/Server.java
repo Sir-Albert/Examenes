@@ -1,14 +1,14 @@
 
 
-package net;
+package server;
 
+import data.exam.ExamDTO;
 import java.util.concurrent.*;
-
 import java.io.*;
 import java.net.*;
 import java.util.*;
-import get.*;
-import ui.ServerUI;
+
+import server.ui.ServerUI;
 
 
 public class Server implements Runnable
@@ -18,13 +18,13 @@ public class Server implements Runnable
     private static List<ExamDTO> examenes = new ArrayList<>();
     private ServerSocket s_socket;
     private int port;
-	private ExamDTO exa;
 	private ServerUI serverUI;
     public Server(int port)
     {
         this.port = port;
 		examenes.add( new ExamDTO("exams/current/ExamenA.json"));
 		examenes.add( new ExamDTO("exams/current/ExamenB.json"));
+		examenes.add( new ExamDTO("exams/current/ExamenC.json"));
 		serverUI= new ServerUI("EXAMEN",examenes);
     }
     

@@ -6,10 +6,9 @@ java -cp bin taller6.Main
 */
 
 import java.util.*;
-import get.*;
-import post.*;
-import ui.*;
-import net.*;
+import server.*;
+import cliente.*;
+import cliente.ui.*;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;

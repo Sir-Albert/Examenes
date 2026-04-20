@@ -1,7 +1,7 @@
-package ui;
+package cliente.ui;
+import data.exam.*;
+import data.submission.*;
 
-
-import get.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections; // Importante para revolver las respuestas
@@ -12,7 +12,6 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
-import post.AnswerDTO; // ¡NUEVO!
 import java.util.Map; // ¡NUEVO!
 import java.util.HashMap; // ¡NUEVO!
 import java.util.Base64; // ¡NUEVO! Necesario para decodificar la imagen

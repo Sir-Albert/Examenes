@@ -1,6 +1,6 @@
-package net;
-import post.*;
-import get.*;
+package cliente;
+import data.submission.*;
+import data.exam.*;
 import java.util.*;
 import java.io.*;
 import java.net.*;

@@ -1,4 +1,4 @@
-package post;
+package data.submission;
 
 import java.util.Map;
 import com.google.gson.Gson;

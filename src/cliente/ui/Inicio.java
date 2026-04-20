@@ -1,6 +1,6 @@
-package ui;
+package cliente.ui;
+import data.exam.*;
 
-import get.*;
 import java.util.*;
 import java.awt.*;
 import java.awt.event.*;
