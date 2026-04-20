@@ -31,11 +31,9 @@ public class MainServer
 		Server server = null;
 		Thread mainThread = null;
 	
-		if(args[0].equals("Server"))
-		{
-			server = new Server(10000);
-			mainThread = new Thread( server);	
-		}	
+		server = new Server(10000);
+		mainThread = new Thread( server);	
+	
 		
 		if(mainThread == null)
 			return;

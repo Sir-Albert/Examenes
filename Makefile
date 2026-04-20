@@ -13,15 +13,15 @@ LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
 build :
 	$(JAVAC) $(LIB) -d bin $(source) 
 	@echo "Compilo Exitosamente!!!"
-	$(JAR) cvfm MyJar.jar manifest.txt -C bin/ .
+	$(JAR) cvfm MyCliente.jar manifestCliente.txt -C bin/ data -C bin/ cliente -C bin/ MainCliente.class
+	$(JAR) cvfm MyServer.jar manifestServer.txt -C bin/ data -C bin/ server -C bin/ MainServer.class
+	@echo "Jar Generados Exitosamente!!!"
 run:
 	$(JAVA) $(LIBR) Main Both	
 run-server:
-	$(JAVA) $(LIBR) Main Server	
+	$(JAVA) -jar MyServer.jar
 run-cliente:
-	$(JAVA) $(LIBR) Main Cliente
-run-jar:
-	$(JAVA) -jar MyJar.jar Both
+	$(JAVA) -jar MyCliente.jar
 push:
 	git status
 	git add .
