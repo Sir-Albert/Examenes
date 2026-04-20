@@ -1,0 +1,10 @@
+{
+  "examId": 1,
+  "studentId": 123456,
+  "answers": [
+    {
+      "questionId": 103,
+      "textResponse": "123213"
+    }
+  ]
+}

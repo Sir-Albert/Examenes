@@ -144,7 +144,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         if (questionDTO.getType() == QuestionType.OPEN_ENDED) 
 		{
 			// Configurar el Timer: 5000ms = 5 segundos
-			inactivityTimer = new javax.swing.Timer(5000, e -> {
+			inactivityTimer = new javax.swing.Timer(2500, e -> {
 				//System.out.println("El usuario no ha editado por 5 segundos. Guardando estado...");
 				// Aquí puedes llamar a tu lógica de guardado o validación
 				actualizarRespuestaAbierta(); 
