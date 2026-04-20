@@ -165,6 +165,11 @@ public class Cliente implements Runnable
 	public String getMatricula(){return matricula;}
 	public String getNombre(){return nombre;}
 	
+	public boolean getCorrer() 
+	{
+		return correr;
+	}
+	
 	public void setCorrer(boolean correr) 
 	{
 		this.correr = correr;

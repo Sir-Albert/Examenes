@@ -152,7 +152,7 @@ public class App extends JFrame implements WindowListener
 			// 3. Hilo para esperar 5 segundos y cerrar
 			new Thread(() -> {
 					try {
-						Thread.sleep(10000); // Espera 5000ms
+						Thread.sleep(10000); // Espera 10000ms
 						
 						// Cerrar conexión del cliente
 						if (cliente != null) {
@@ -161,7 +161,8 @@ public class App extends JFrame implements WindowListener
 						}
 						
 						System.out.println("Conexión cerrada. Saliendo...");
-						System.exit(0); // Cierra la aplicación
+						setupInicio();
+						//System.exit(0); // Cierra la aplicación
 					} catch (InterruptedException ex) {
 						ex.printStackTrace();
 					}

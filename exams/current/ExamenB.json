@@ -63,30 +63,32 @@
       "matchPairs": [
         {
           "id": 4001,
-          "statement": "Modificador que restringe el acceso para que solo sea visible dentro de la propia clase.",
-          "answer": "private"
+          "statement": "Modificador que restringe el acceso para que solo sea visible dentro de la propia clase."
         },
         {
           "id": 4002,
-          "statement": "Palabra clave utilizada para que una clase herede de otra clase principal.",
-          "answer": "extends"
+          "statement": "Palabra clave utilizada para que una clase herede de otra clase principal."
         },
         {
           "id": 4003,
-          "statement": "Modificador que hace que una variable pertenezca a la clase y no a las instancias (objetos).",
-          "answer": "static"
+          "statement": "Modificador que hace que una variable pertenezca a la clase y no a las instancias (objetos)."
         },
         {
           "id": 4004,
-          "statement": "Tipo de dato primitivo que solo puede almacenar los valores true o false.",
-          "answer": "boolean"
+          "statement": "Tipo de dato primitivo que solo puede almacenar los valores true o false."
         },
         {
           "id": 4005,
-          "statement": "Mecanismo que permite a una clase tener múltiples métodos con el mismo nombre pero diferente firma (parámetros).",
-          "answer": "Sobrecarga (Overloading)"
+          "statement": "Mecanismo que permite a una clase tener múltiples métodos con el mismo nombre pero diferente firma (parámetros)."
         }
-      ]
+      ],
+	  "possibleAnswers": [
+		  "extends",
+		  "private",
+		  "boolean",
+		  "static",
+		  "Sobrecarga (Overloading)"
+		]
     },
 	{
       "id": 105,

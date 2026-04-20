@@ -14,7 +14,13 @@ public class QuestionDTO
     
     private List<OptionDTO> options; 
     private List<MatchPairDTO> matchPairs; 
+	
+	// ¡NUEVO! Lista independiente para las respuestas de relacionar
+    private List<String> possibleAnswers;
 
+
+	public List<String> getPossibleAnswers() { return possibleAnswers; }
+    public void setPossibleAnswers(List<String> possibleAnswers) { this.possibleAnswers = possibleAnswers; }
     // Getters y Setters actualizados
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

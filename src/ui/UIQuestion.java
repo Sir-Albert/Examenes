@@ -180,6 +180,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             add(scrollPane, gbc);
             
         } 
+
 		else if (questionDTO.getType() == QuestionType.MULTIPLE_CHOICE) 
 		{
             
@@ -225,27 +226,27 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         } 
 		else if (questionDTO.getType() == QuestionType.MATCHING) 
 		{
-            
             // --- RELACIÓN DE COLUMNAS (MATCHING) ---
             List<MatchPairDTO> matchPairs = questionDTO.getMatchPairs();
+            // ¡NUEVO! Obtener las respuestas desvinculadas directamente del DTO
+            List<String> possibleAnswers = questionDTO.getPossibleAnswers(); 
+            
             matchingComboBoxes = new ArrayList<>();
-			matchingComboBoxesMap = new HashMap<>(); // ¡NUEVO! Inicializar mapa
-            // ¡NUEVO! Preparar el mapa de respuestas para evitar NullPointerException
+			matchingComboBoxesMap = new HashMap<>();
             answer.setMatchingResponses(new HashMap<>());
-            if (matchPairs != null && !matchPairs.isEmpty()) 
+            
+            if (matchPairs != null && !matchPairs.isEmpty() && possibleAnswers != null) 
 			{
-                // 1. Recolectar todas las respuestas y desordenarlas
-                Vector<String> respuestasDesordenadas = new Vector<>();
-                respuestasDesordenadas.add("Seleccione una opción..."); // Opción nula por defecto
+                // 1. Preparar las opciones del ComboBox
+                Vector<String> opcionesComboBox = new Vector<>();
+                opcionesComboBox.add("Seleccione una opción...");
                 
-                List<String> respuestasTemporales = new ArrayList<>();
-                for (MatchPairDTO pair : matchPairs) {
-                    respuestasTemporales.add(pair.getAnswer());
-                }
-                Collections.shuffle(respuestasTemporales); // Revolver respuestas
-                respuestasDesordenadas.addAll(respuestasTemporales);
+                // Opcional: Revolver las respuestas en el cliente si el backend no lo hizo
+                List<String> respuestasTemporales = new ArrayList<>(possibleAnswers);
+                Collections.shuffle(respuestasTemporales); 
+                opcionesComboBox.addAll(respuestasTemporales);
                 
-                // 2. Crear un sub-panel para poner las dos columnas alineadas
+                // 2. Crear el panel
                 JPanel pnlColumnas = new JPanel(new GridBagLayout());
                 GridBagConstraints gbcCol = new GridBagConstraints();
                 gbcCol.insets = new Insets(10, 10, 10, 10);
@@ -258,7 +259,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     // Columna 1: Enunciado (Statement)
                     gbcCol.gridx = 0;
                     gbcCol.gridy = i;
-                    gbcCol.weightx = 0.7; // Ocupa el 50% del ancho
+                    gbcCol.weightx = 0.7; 
                     JLabel lblStatement = new JLabel("<html>"+Character.toString(i+'a')+". " + pair.getStatement() + "</html>");
                     lblStatement.setFont(fontOptions);
                     pnlColumnas.add(lblStatement, gbcCol);
@@ -266,39 +267,30 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     // Columna 2: Respuestas (ComboBox)
                     gbcCol.gridx = 1;
                     gbcCol.gridy = i;
-                    gbcCol.weightx = 0.3; // Ocupa el otro 50%
-                    JComboBox<String> comboBox = new JComboBox<>(respuestasDesordenadas);
+                    gbcCol.weightx = 0.3; 
+                    JComboBox<String> comboBox = new JComboBox<>(opcionesComboBox);
                     comboBox.setFont(fontOptions);
 					
-					// ¡NUEVO! Escuchar cada vez que se selecciona un elemento de la lista
                     comboBox.addActionListener(e -> {
                         String seleccion = (String) comboBox.getSelectedItem();
                         
                         if (seleccion != null && !seleccion.equals("Seleccione una opción...")) {
-                            answer.getMatchingResponses().put(pair.getId(), seleccion); // Asumiendo getId() en MatchPairDTO
+                            answer.getMatchingResponses().put(pair.getId(), seleccion); 
                         } else {
-                            answer.getMatchingResponses().remove(pair.getId()); // Si vuelve a "Seleccione...", lo quitamos
+                            answer.getMatchingResponses().remove(pair.getId()); 
                         }
 						sendAnswer(answer.toString());
-                        //System.out.println(answer.toString());
                     });
 					
-					
-					
-					
                     pnlColumnas.add(comboBox, gbcCol);
-                    
-                    // Guardamos la referencia por si ocupas evaluar la respuesta luego
                     matchingComboBoxes.add(comboBox);
-					matchingComboBoxesMap.put(pair.getId(), comboBox); // ¡NUEVO! Guardar en el mapa
+					matchingComboBoxesMap.put(pair.getId(), comboBox); 
                 }
                 
-                // Agregamos el subpanel al diseño principal
                 gbc.weighty = 0.0;
                 add(pnlColumnas, gbc);
             }
             
-            // Truco visual para empujar todo hacia arriba
             gbc.gridy++;
             gbc.weighty = 1.0; 
             add(new JPanel(), gbc);
