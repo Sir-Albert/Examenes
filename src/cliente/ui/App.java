@@ -142,13 +142,30 @@ public class App extends JFrame implements WindowListener
 		btnEnviar.addActionListener(e -> {	
 		
 			SwingUtilities.invokeLater(() -> {
-				int confirmacion = JOptionPane.showConfirmDialog(this,
+				
+					JDialog dialog = new JDialog(this, "Confirmar salida", true); // true = modal
+					JOptionPane pane = new JOptionPane(
 						"¿Estás seguro que deseas terminar y enviar el examen?",
-						"Confirmar salida",
-						JOptionPane.YES_NO_OPTION,
-						JOptionPane.WARNING_MESSAGE);
+						JOptionPane.WARNING_MESSAGE,
+						JOptionPane.YES_NO_OPTION);
 
-			       if (confirmacion == JOptionPane.YES_OPTION) 
+					dialog.setContentPane(pane);
+					//dialog.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+					dialog.pack();
+					dialog.setLocationRelativeTo(this);
+
+					// Esto evita que se pierda en el fondo
+					pane.addPropertyChangeListener(ef -> {
+						if (dialog.isVisible() && (ef.getSource() == pane) && (ef.getPropertyName().equals(JOptionPane.VALUE_PROPERTY))) {
+							dialog.setVisible(false);
+						}
+					});
+
+					dialog.setVisible(true);
+				
+					Integer value = (Integer) pane.getValue();			
+				
+					if (value != null && value == JOptionPane.YES_OPTION) 
 					{
 						btnSiguiente.setEnabled(false);
 						btnAnterior.setEnabled(false);
