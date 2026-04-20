@@ -47,6 +47,7 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 	// Para guardar los ComboBoxes si en el futuro necesitas validar las respuestas
 	private List<JComboBox<String>> matchingComboBoxes; 
 	
+	
 	private Map<Long, JRadioButton> radioButtonsMap;
     private Map<Long, JComboBox<String>> matchingComboBoxesMap;
 	
@@ -286,7 +287,6 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                     matchingComboBoxes.add(comboBox);
 					matchingComboBoxesMap.put(pair.getId(), comboBox); 
                 }
-                
                 gbc.weighty = 0.0;
                 add(pnlColumnas, gbc);
             }
@@ -311,6 +311,27 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
 		answer.setTextResponse(textArea.getText());
 		//System.out.println(answer.toString());					
 		sendAnswer(answer.toString());
+	}
+	
+	public void deshabilitarUI()
+	{
+		if(btn!=null)
+			btn.setEnabled(false);
+		if(matchingComboBoxes!=null)
+		{
+			for(JComboBox comboBox:matchingComboBoxes)
+			{
+				comboBox.setEnabled(false);
+			}
+		}
+		if(radioButtonsMap!=null)
+		{
+			for(JRadioButton rb: radioButtonsMap.values())
+				rb.setEnabled(false);
+		}
+		if(textArea!=null)
+			textArea.setEnabled(false);
+			
 	}
 	
 	
@@ -402,9 +423,9 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
             CustomButton customBtn = (CustomButton) this.btn;
             
             if (estado == 2) {
-                customBtn.setColors(Color.GREEN, new Color(150, 255, 150), new Color(0, 200, 0));
+                customBtn.setColors( new Color(70, 255, 70), new Color(57, 204, 57), new Color(170, 200, 170));
             } else if (estado == 1) {
-                customBtn.setColors(Color.YELLOW, new Color(255, 255, 150), new Color(255, 200, 0));
+                customBtn.setColors(new Color(255, 255, 70), new Color(224, 224, 62), new Color(255, 255, 170));
             } else {
                 customBtn.restoreColors();
             }

@@ -11,13 +11,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.concurrent.Exchanger;
-
+// Importaciones adicionales necesarias
+import java.io.File;
+import javax.swing.filechooser.FileNameExtensionFilter;
 public class ServerUI extends JFrame {
 
     private JTable tablaClientes;
     private DefaultTableModel modelo;
     private List<ExamDTO> examenesDisponibles;
     private Exchanger<String> exchanger;
+private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
 
     public ServerUI(String titulo, List<ExamDTO> examenes) {
         super(titulo);
@@ -27,14 +30,28 @@ public class ServerUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        // 1. Agregamos la columna "Examen" antes de "Acción"
-        String[] columnas = {"IP", "Matrícula", "Nombre", "Examen", "Acción","Cliente"};
+        // --- CONFIGURACIÓN DEL MENU BAR ---
+        JMenuBar menuBar = new JMenuBar();
+        JMenu menuArchivo = new JMenu("Archivo");
+        JMenuItem itemCargar = new JMenuItem("Cargar Exámenes...");
+        
+        itemCargar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                abrirExploradorArchivos();
+            }
+        });
 
+        menuArchivo.add(itemCargar);
+        menuBar.add(menuArchivo);
+        setJMenuBar(menuBar);
+
+        // --- CONFIGURACIÓN DE LA TABLA ---
+        String[] columnas = {"IP", "Matrícula", "Nombre", "Examen", "Acción", "Cliente"};
         
         modelo = new DefaultTableModel(columnas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                // Ahora las columnas 3 (Combo) y 4 (Botón) son editables
                 return column == 3 || column == 4;
             }
         };
@@ -42,21 +59,18 @@ public class ServerUI extends JFrame {
         tablaClientes = new JTable(modelo);
         tablaClientes.setRowHeight(30);
 
-        // 2. Configurar el ComboBox en la columna "Examen" (índice 3)
+        // Inicializar el ComboBox de la columna "Examen"
         TableColumn columnaExamen = tablaClientes.getColumnModel().getColumn(3);
-        JComboBox<String> comboExamenes = new JComboBox<>();
-        for (ExamDTO exam : examenesDisponibles) {
-            // Agregamos el ID o Título del examen al combo
-            comboExamenes.addItem(exam.getId() + " - " + exam.getTitle());
-        }
+        comboExamenes = new JComboBox<>();
+        actualizarComboBox(); // Poblar inicialmente
         columnaExamen.setCellEditor(new DefaultCellEditor(comboExamenes));
 
-        // 3. Configurar el renderizador y editor del botón (ahora en la columna 4)
+        // Renderizador y editor del botón
         tablaClientes.getColumnModel().getColumn(4).setCellRenderer(new ButtonRenderer());
         tablaClientes.getColumnModel().getColumn(4).setCellEditor(new ButtonEditor(new JCheckBox()));
 		
-		TableColumn columnaCliente = tablaClientes.getColumnModel().getColumn(5);
-		tablaClientes.getColumnModel().removeColumn(columnaCliente);
+        TableColumn columnaCliente = tablaClientes.getColumnModel().getColumn(5);
+        tablaClientes.getColumnModel().removeColumn(columnaCliente);
 		
         JScrollPane scrollPane = new JScrollPane(tablaClientes);
         add(scrollPane, BorderLayout.CENTER);
@@ -64,6 +78,43 @@ public class ServerUI extends JFrame {
         setVisible(true);
     }
 
+    /**
+     * Abre un JFileChooser para seleccionar archivos de examen.
+     */
+    private void abrirExploradorArchivos() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Seleccionar Archivos de Examen");
+        fileChooser.setMultiSelectionEnabled(true);
+        
+        // Filtro opcional para tipos de archivos (ej. .dat, .txt, .xml)
+        // fileChooser.setFileFilter(new FileNameExtensionFilter("Archivos de Examen", "dat", "txt"));
+
+        int seleccion = fileChooser.showOpenDialog(this);
+
+        if (seleccion == JFileChooser.APPROVE_OPTION) {
+            File[] files = fileChooser.getSelectedFiles();
+            for (File file : files)
+			{
+				ExamDTO temp = new ExamDTO(file.getAbsoluteFile().toString());
+				if (temp!=null)
+					examenesDisponibles.add(temp); 
+            }
+            actualizarComboBox();
+            JOptionPane.showMessageDialog(this, "Se han cargado " + files.length + " examen(es).");
+        }
+    }
+
+    /**
+     * Refresca los ítems del JComboBox con los datos de examenesDisponibles.
+     */
+    private void actualizarComboBox() {
+        if (comboExamenes != null) {
+            comboExamenes.removeAllItems();
+            for (ExamDTO exam : examenesDisponibles) {
+                comboExamenes.addItem(exam.getId() + " - " + exam.getTitle());
+            }
+        }
+    }
     public void actualizarTabla(List<ClientHandler> clientes) {
         modelo.setRowCount(0); 
        

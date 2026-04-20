@@ -27,6 +27,7 @@ public class ExamDTO
 	
     public ExamDTO(String filename)
 	{
+		questions = null;
 		setFilename(filename);
 		deserializar_json();
 		
@@ -137,16 +138,19 @@ public class ExamDTO
             Type examType = new TypeToken<ExamDTO>() {}.getType();
             //LEER EL OBJETO DEL ARCHIVO
             ExamDTO temp = gson.fromJson(reader, examType);
-			setId(temp.getId());
-			setTitle(temp.getTitle());
-			setDescription(temp.getDescription());
-			setQuestions(temp.getQuestions());
+			if(temp!= null)
+			{
+				setId(temp.getId());
+				setTitle(temp.getTitle());
+				setDescription(temp.getDescription());
+				setQuestions(temp.getQuestions());
+			}
 			
         } 
         catch (IOException e) 
         {
             System.out.println("ERROR AL DESERIALIZAR JSON");
-            //e.printStackTrace();
+            e.printStackTrace();
         }       
     }
 }

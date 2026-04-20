@@ -31,7 +31,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
     private Exchanger<ExamPackage> exchangerDTO;
     public GridBagConstraints gbc;
 
-public Inicio(App app) 
+	public Inicio(App app) 
     {
         super();
         this.app = app;
