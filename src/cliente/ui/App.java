@@ -55,7 +55,7 @@ public class App extends JFrame implements WindowListener
 		add(contenedorBase);// 1. QUITAR BORDES (Debe ir estrictamente ANTES de setVisible)
        
 		setUndecorated(true);
-
+		/*
         // 2. FORZAR MODO EXCLUSIVO DE PANTALLA COMPLETA
         GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice device = env.getDefaultScreenDevice();
@@ -66,7 +66,8 @@ public class App extends JFrame implements WindowListener
             // Plan B por si la tarjeta gráfica no lo soporta
             setExtendedState(JFrame.MAXIMIZED_BOTH); 
         }
-
+		*/
+		setExtendedState(JFrame.MAXIMIZED_BOTH); 	
         // 3. MANTENER SIEMPRE AL FRENTE (Anti-trampas para exámenes)
         setAlwaysOnTop(true);
 

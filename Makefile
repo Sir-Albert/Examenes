@@ -3,10 +3,10 @@ sourceCLIENTE = $(wildcard src/cliente/*.java) $(wildcard src/cliente/ui/*.java)
 sourceSERVER = $(wildcard src/server/*.java) $(wildcard src/server/ui/*.java)
 source =  $(sourceDATA) $(sourceCLIENTE) $(sourceSERVER)   $(wildcard src/*.java)
 JAVAPATH = C:\Program Files\Java\jdk-21\bin
-JAVAC = "$(JAVAPATH)\javac.exe"
-JAVA = "$(JAVAPATH)\java.exe"
-JAVAW = "$(JAVAPATH)\javaw.exe"
-JAR = "$(JAVAPATH)\jar.exe"
+JAVAC = "$(JAVAPATH)/javac.exe"
+JAVA = "$(JAVAPATH)/java.exe"
+JAVAW = "$(JAVAPATH)/javaw.exe"
+JAR = "$(JAVAPATH)/jar.exe"
 LIB = -cp lib/gson-2.13.1.jar
 LIBR = -cp ".;lib/gson-2.13.1.jar;bin"
 
