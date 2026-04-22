@@ -54,7 +54,6 @@ public class App extends JFrame implements WindowListener
 
 		add(contenedorBase);// 1. QUITAR BORDES (Debe ir estrictamente ANTES de setVisible)
        
-		setUndecorated(true);
 		/*
         // 2. FORZAR MODO EXCLUSIVO DE PANTALLA COMPLETA
         GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
@@ -68,11 +67,11 @@ public class App extends JFrame implements WindowListener
         }
 		*/
 		System.out.println("¿Soporta AlwaysOnTop?: " + Toolkit.getDefaultToolkit().isAlwaysOnTopSupported());
-		setExtendedState(JFrame.MAXIMIZED_BOTH); 	
-        setAlwaysOnTop(true);
 		
-		// Haz esto ANTES de hacer setVisible(true)
-		setType(Window.Type.UTILITY); 
+		//setUndecorated(true);
+		//setExtendedState(JFrame.MAXIMIZED_BOTH); 	
+        //setAlwaysOnTop(true);
+		//setType(Window.Type.UTILITY); 
 
         // 4. FINALMENTE, MOSTRAR LA VENTANA
 		setVisible(true);
@@ -362,8 +361,10 @@ public class App extends JFrame implements WindowListener
         {
             panelCentral.remove(panelPrincipal);
         }
-        if(indiceActual == index)
+        /*
+		if(indiceActual == index)
 			return;
+		*/
         indiceActual = index; // Guardamos dónde estamos parados
         
         panelPrincipal = uiquestions.get(index);
