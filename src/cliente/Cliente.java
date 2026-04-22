@@ -40,6 +40,8 @@ public class Cliente implements Runnable
              BufferedReader serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) 
         {
+			out.println("IP,"+socket.getLocalAddress().toString());
+			
             this.correr = true;
             this.socket = socket;
             System.out.println("Conectado al servidor.");

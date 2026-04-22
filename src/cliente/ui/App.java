@@ -67,9 +67,12 @@ public class App extends JFrame implements WindowListener
             setExtendedState(JFrame.MAXIMIZED_BOTH); 
         }
 		*/
+		System.out.println("¿Soporta AlwaysOnTop?: " + Toolkit.getDefaultToolkit().isAlwaysOnTopSupported());
 		setExtendedState(JFrame.MAXIMIZED_BOTH); 	
-        // 3. MANTENER SIEMPRE AL FRENTE (Anti-trampas para exámenes)
         setAlwaysOnTop(true);
+		
+		// Haz esto ANTES de hacer setVisible(true)
+		setType(Window.Type.UTILITY); 
 
         // 4. FINALMENTE, MOSTRAR LA VENTANA
 		setVisible(true);

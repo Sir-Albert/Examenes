@@ -47,7 +47,7 @@ private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
         setJMenuBar(menuBar);
 
         // --- CONFIGURACIÓN DE LA TABLA ---
-        String[] columnas = {"IP", "Matrícula", "Nombre", "Examen", "Acción", "Cliente"};
+        String[] columnas = {"IP","Matrícula", "Nombre", "Examen", "Acción", "Cliente"};
         
         modelo = new DefaultTableModel(columnas, 0) {
             @Override
@@ -120,7 +120,7 @@ private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
        
 		for (ClientHandler cliente : clientes) {
             Object[] fila = {
-                cliente.getSocket().getInetAddress().getHostAddress(),
+                new String(cliente.getSocket().getInetAddress().getHostAddress()+" , "+cliente.getIp()),
                 cliente.getMatricula(),
                 cliente.getNombre(),
                 examenesDisponibles.isEmpty() ? "" : examenesDisponibles.get(0).getId() + " - " + examenesDisponibles.get(0).getTitle(), // Valor inicial

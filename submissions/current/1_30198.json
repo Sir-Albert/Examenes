@@ -1,0 +1,28 @@
+{
+  "examId": 1,
+  "studentId": 30198,
+  "answers": [
+    {
+      "questionId": 101,
+      "selectedOptionId": 1002
+    },
+    {
+      "questionId": 102,
+      "selectedOptionId": 2003
+    },
+    {
+      "questionId": 103,
+      "textResponse": "gghjguihuihiuhuiiuh"
+    },
+    {
+      "questionId": 104,
+      "matchingResponses": {
+        "4001": "extends",
+        "4002": "extends",
+        "4003": "boolean",
+        "4004": "private",
+        "4005": "Sobrecarga (Overloading)"
+      }
+    }
+  ]
+}

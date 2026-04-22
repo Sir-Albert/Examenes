@@ -23,6 +23,7 @@ public class ClientHandler implements Runnable
     private List<ClientHandler> clientes;
 	private List<ExamDTO> examenes;
     private Socket socket;
+	private String ip;
 	private String matricula;
 	private String nombre;
     private BufferedReader in;
@@ -171,7 +172,13 @@ public class ClientHandler implements Runnable
 					path = path+examSubmissionDTO.getExamId().toString();
 					path = path+"_"+examSubmissionDTO.getStudentId().toString()+".json";
 					ExamSubmissionDTO.to_file(path,examSubmissionDTO);					
-				}			
+				}	
+				else if(message.startsWith("IP,"))
+				{					
+					String answer = message.replaceFirst("IP,", "");
+					ip = answer;
+					serverUI.actualizarTabla(clientes);
+				}
 				else
 				{
 					System.out.println("\nRAW: "+message+"\n");	
@@ -219,26 +226,12 @@ public class ClientHandler implements Runnable
 		}         
     }
 	
-	public Socket getSocket()
-	{
-		return socket;
-	}
-	
-	public String get_matricula()
-	{
-		return new String(matricula);
-	}
-	public String getMatricula()
-	{
-		return new String(matricula);
-	}	
-	public String getNombre()
-	{
-		return new String(nombre);
-	}
-	public Exchanger<String> getExchanger() {
-        return exchanger;
-    }
+	public Socket getSocket(){return socket;}
+	public String getIp(){return ip;}
+	public String get_matricula(){return new String(matricula);}
+	public String getMatricula(){return new String(matricula);}	
+	public String getNombre(){return new String(nombre);}
+	public Exchanger<String> getExchanger() {return exchanger;}
 	
 	
 	public List<String> obtenerNombresArchivos(String rutaDirectorio) 
