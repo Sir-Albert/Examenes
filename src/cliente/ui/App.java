@@ -11,6 +11,11 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.*;
 import java.util.concurrent.*;
 
+
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
+
 public class App extends JFrame implements WindowListener
 {
 	private UIQuestion panelPrincipal; 
@@ -57,10 +62,12 @@ public class App extends JFrame implements WindowListener
 	
 		System.out.println("¿Soporta AlwaysOnTop?: " + Toolkit.getDefaultToolkit().isAlwaysOnTopSupported());
 		
+		/*
 		setUndecorated(true);
 		setExtendedState(JFrame.MAXIMIZED_BOTH); 	
         setAlwaysOnTop(true);
 		setType(Window.Type.UTILITY); 
+		*/
 		
 		setVisible(true);
     }
@@ -109,6 +116,8 @@ public class App extends JFrame implements WindowListener
 	 * @param examdto El objeto con los datos del examen a cargar.
 	 */
 	public void setupExamen(ExamPackage ep) {
+		
+		UtilidadesPortapapeles.limpiarPortapapeles();
 		ExamDTO examdto = ep.getExamDTO();
 		this.examdto = ep.getExamDTO();
 		
@@ -472,6 +481,27 @@ class WrapLayout extends FlowLayout {
             dim.width = Math.max(dim.width, rowWidth);
             dim.height += rowHeight + insets.top + insets.bottom + vgap * 2;
             return dim;
+        }
+    }
+}
+
+class UtilidadesPortapapeles 
+{
+
+    public static void limpiarPortapapeles() {
+        try {
+            // Creamos una selección de texto vacía
+            StringSelection seleccionVacia = new StringSelection("");
+            
+            // Obtenemos el portapapeles del sistema
+            Clipboard portapapeles = Toolkit.getDefaultToolkit().getSystemClipboard();
+            
+            // Sobrescribimos el contenido actual con el texto vacío
+            portapapeles.setContents(seleccionVacia, seleccionVacia);
+            
+            System.out.println("Portapapeles borrado con éxito.");
+        } catch (Exception e) {
+            System.out.println("Error al intentar limpiar el portapapeles: " + e.getMessage());
         }
     }
 }

@@ -112,7 +112,8 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
         String base64Img = questionDTO.getBase64Image();
         if (base64Img != null && !base64Img.trim().isEmpty()) 
         {
-            try {
+			/*
+			try {
                 // Si el base64 viene de un origen web, a veces trae el prefijo "data:image/png;base64,"
                 // Necesitamos quitarlo antes de decodificar.
                 if (base64Img.contains(",")) {
@@ -122,16 +123,82 @@ public class UIQuestion extends JPanel implements ActionListener, FocusListener
                 // Decodificamos el string a un arreglo de bytes
                 byte[] imageBytes = Base64.getDecoder().decode(base64Img);
                 
-                // Convertimos los bytes a un Icono y lo metemos en un JLabel
-                ImageIcon imageIcon = new ImageIcon(imageBytes);
-                JLabel imageLabel = new JLabel(imageIcon);
+                // 1. Creamos el ícono original a partir de los bytes
+                ImageIcon originalIcon = new ImageIcon(imageBytes);
+                
+                // 2. Calculamos el 50% de sus dimensiones originales
+                int newWidth = originalIcon.getIconWidth() / 2;
+                int newHeight = originalIcon.getIconHeight() / 2;
+                
+                // 3. Escalamos la imagen (usando SCALE_SMOOTH para no perder tanta calidad)
+                Image scaledImage = originalIcon.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+                
+                // 4. Creamos el nuevo ImageIcon con la imagen escalada y lo metemos en el JLabel
+                ImageIcon scaledIcon = new ImageIcon(scaledImage);
+                JLabel imageLabel = new JLabel(scaledIcon);
                 
                 // Movemos una fila hacia abajo y lo agregamos
                 gbc.gridy++; 
                 add(imageLabel, gbc);
                 
+            } 
+			catch (Exception ex) 
+			{
+                System.out.println("Error decodificando y escalando la imagen Base64: " + ex.getMessage());
+            }*/
+			try 
+			{
+                // Quitar el prefijo de web si existe
+                if (base64Img.contains(",")) {
+                    base64Img = base64Img.split(",")[1];
+                }
+                
+                // Decodificamos el string a un arreglo de bytes
+                byte[] imageBytes = Base64.getDecoder().decode(base64Img);
+                
+                // 1. Creamos el ícono original y obtenemos la imagen base
+                ImageIcon originalIcon = new ImageIcon(imageBytes);
+                Image originalImage = originalIcon.getImage();
+                
+                // 2. Creamos un JLabel vacío por ahora (se llenará cuando el panel tome su tamaño)
+                JLabel imageLabel = new JLabel();
+                
+                // 3. Agregamos un ComponentListener a la clase actual (UIQuestion)
+                this.addComponentListener(new java.awt.event.ComponentAdapter() {
+                    @Override
+                    public void componentResized(java.awt.event.ComponentEvent evt) {
+                        // Obtenemos la altura actual del UIQuestion
+                        int panelHeight = UIQuestion.this.getHeight();
+                        
+                        // Solo escalamos si el panel ya tiene un tamaño válido (mayor a 0)
+                        if (panelHeight > 0) {
+                            // Calculamos el 30% de la altura del panel
+							int targetHeight = (int) (panelHeight * 0.30);
+							if(questionDTO.getRatio()!=null)
+								targetHeight = (int) (panelHeight * questionDTO.getRatio());
+                            
+                            int originalWidth = originalIcon.getIconWidth();
+                            int originalHeight = originalIcon.getIconHeight();
+                            
+                            // Validar que la imagen original tenga altura para evitar dividir entre cero
+                            if (originalHeight > 0 && targetHeight > 0) {
+                                // Calculamos el nuevo ancho manteniendo la proporción (aspect ratio)
+                                int targetWidth = (originalWidth * targetHeight) / originalHeight;
+                                
+                                // Escalamos usando la imagen original siempre (para no perder calidad)
+                                Image scaledImage = originalImage.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+                                imageLabel.setIcon(new ImageIcon(scaledImage));
+                            }
+                        }
+                    }
+                });
+                
+                // Movemos una fila hacia abajo y agregamos el JLabel al layout
+                gbc.gridy++; 
+                add(imageLabel, gbc);
+                
             } catch (Exception ex) {
-                System.out.println("Error decodificando la imagen Base64: " + ex.getMessage());
+                System.out.println("Error decodificando y escalando la imagen Base64: " + ex.getMessage());
             }
         }
         

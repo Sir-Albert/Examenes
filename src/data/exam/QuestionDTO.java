@@ -11,6 +11,7 @@ public class QuestionDTO
     
     private String urlImage;
     private String base64Image;
+    private Double ratio;
     
     private List<OptionDTO> options; 
     private List<MatchPairDTO> matchPairs; 
@@ -45,4 +46,6 @@ public class QuestionDTO
 	
     public String getUrlImage() { return urlImage; }
     public void setUrlImage(String urlImage) { this.urlImage = urlImage; }
+    public Double getRatio() { return ratio; }
+    public void setRatio(Double ratio) { this.ratio = ratio; }
 }
