@@ -7,6 +7,8 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.event.*;
 import java.util.concurrent.*;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 
 public class Inicio extends JPanel implements ActionListener, FocusListener 
 {
@@ -68,12 +70,29 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
         gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
+		
+		
+        temp = new JLabel("IP LOCAL:");
+        temp.setFont(fontB);
+        temp.setForeground(Color.BLACK);
+        gbc.gridy = 0; gbc.gridx = 0; gbc.gridwidth = 1;
+        pnlCentral.add(temp, gbc);
+
+		JTextField tempT = null;
+		try{
+        tempT = new JTextField(InetAddress.getLocalHost().getHostAddress());
+		}catch(UnknownHostException e){tempT = new JTextField("DESCONOCIDO");}
+        tempT.setFont(font);
+		tempT.setEditable(false);
+        gbc.gridx = 1;
+        pnlCentral.add(tempT, gbc);
+
 
         // Dirección IP
         temp = new JLabel("Dirección IP:");
         temp.setFont(fontB);
         temp.setForeground(Color.BLACK);
-        gbc.gridy = 0; gbc.gridx = 0; gbc.gridwidth = 1;
+        gbc.gridy = 1; gbc.gridx = 0; gbc.gridwidth = 1;
         pnlCentral.add(temp, gbc);
 
         ip_tf = new JTextField("127.0.0.1", 15);
@@ -85,7 +104,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
         conectar_btn = new CustomButton("Conectar", fontB,new Color(223,151,23),new Color(223,178,104),new Color(221,191,108));
         conectar_btn.setActionCommand("CONECTAR");
         conectar_btn.addActionListener(this);
-        gbc.gridy = 1; gbc.gridx = 0; gbc.gridwidth = 2;
+        gbc.gridy = 2; gbc.gridx = 0; gbc.gridwidth = 2;
         pnlCentral.add(conectar_btn, gbc);
 
         // Matrícula
@@ -93,7 +112,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
         temp = new JLabel("Matrícula:");
         temp.setFont(fontB);
         temp.setForeground(Color.BLACK);
-        gbc.gridy = 2; gbc.gridx = 0;
+        gbc.gridy = 3; gbc.gridx = 0;
         pnlCentral.add(temp, gbc);
 
         matricula_tf = new JTextField(15);
@@ -106,7 +125,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
         temp = new JLabel("Nombre:");
         temp.setFont(fontB);
         temp.setForeground(Color.BLACK);
-        gbc.gridy = 3; gbc.gridx = 0;
+        gbc.gridy = 4; gbc.gridx = 0;
         pnlCentral.add(temp, gbc);
 
         nombre_tf = new JTextField(15);
@@ -120,7 +139,7 @@ public class Inicio extends JPanel implements ActionListener, FocusListener
         iniciar_btn.setActionCommand("SOLICITAR");
         iniciar_btn.addActionListener(this);
         iniciar_btn.setEnabled(false);
-        gbc.gridy = 4; gbc.gridx = 0; gbc.gridwidth = 2;
+        gbc.gridy = 5; gbc.gridx = 0; gbc.gridwidth = 2;
         pnlCentral.add(iniciar_btn, gbc);
 
         // 2. Ensamblaje final

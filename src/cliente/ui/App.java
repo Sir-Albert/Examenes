@@ -15,6 +15,8 @@ import java.util.concurrent.*;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 
 public class App extends JFrame implements WindowListener
 {
@@ -46,8 +48,8 @@ public class App extends JFrame implements WindowListener
         super(label);  		
 		//conectar("127.0.0.1").start();
 		
-		setSize(1080, 720);
-		setMinimumSize(new Dimension(640, 480));
+		//setSize(1080, 720);
+		//setMinimumSize(new Dimension(640, 480));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);           
 		addWindowListener(this);
 		
@@ -62,14 +64,19 @@ public class App extends JFrame implements WindowListener
 	
 		System.out.println("¿Soporta AlwaysOnTop?: " + Toolkit.getDefaultToolkit().isAlwaysOnTopSupported());
 		
-		/*
+		
 		setUndecorated(true);
 		setExtendedState(JFrame.MAXIMIZED_BOTH); 	
-        setAlwaysOnTop(true);
+        
+		setAlwaysOnTop(true);
 		setType(Window.Type.UTILITY); 
-		*/
+	
 		
 		setVisible(true);
+		//GraphicsDevice miPantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+
+        // 3. Forzamos la ventana a usar el modo Pantalla Completa Exclusiva
+        //miPantalla.setFullScreenWindow(this);
     }
 	
 	public Exchanger<String> getExchanger(){return this.exchanger;}
@@ -83,10 +90,9 @@ public class App extends JFrame implements WindowListener
 		Thread secondThread = null;
 		cliente = new Cliente("1229948",ip,10000);
 		secondThread =  new Thread( cliente);	
-		secondThread.start();	
+		secondThread.start();		
 		exchanger = cliente.getExchange();	
-        try{Thread.sleep(5000);}catch(Exception e){};
-		
+		try{Thread.sleep(5000);}catch(Exception e){};		
 		});
 	}
 	
@@ -414,7 +420,7 @@ public class App extends JFrame implements WindowListener
     public void windowClosing(WindowEvent e){System.out.printf("\nSALIENDO");}
     public void windowDeactivated(WindowEvent e){}
     public void windowDeiconified(WindowEvent e){}
-    public void windowIconified(WindowEvent e){}
+    public void windowIconified(WindowEvent e){setExtendedState(Frame.NORMAL);}
     public void windowOpened(WindowEvent e){} 
 }
 

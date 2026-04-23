@@ -20,7 +20,7 @@ public class ServerUI extends JFrame {
     private DefaultTableModel modelo;
     private List<ExamDTO> examenesDisponibles;
     private Exchanger<String> exchanger;
-private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
+	private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
 
     public ServerUI(String titulo, List<ExamDTO> examenes) {
         super(titulo);
@@ -82,12 +82,22 @@ private JComboBox<String> comboExamenes; // Lo hacemos global para actualizarlo
      * Abre un JFileChooser para seleccionar archivos de examen.
      */
     private void abrirExploradorArchivos() {
+		String ruta = "exams/current";
+        File directorioInicial = new File(ruta);
+
+        // Opcional: Crear la carpeta si no existe (usando lo que aprendimos)
+        if (!directorioInicial.exists()) {
+            directorioInicial.mkdirs();
+        }
+
+        // 2. Crear el JFileChooser
         JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setCurrentDirectory(directorioInicial);
         fileChooser.setDialogTitle("Seleccionar Archivos de Examen");
         fileChooser.setMultiSelectionEnabled(true);
         
         // Filtro opcional para tipos de archivos (ej. .dat, .txt, .xml)
-        // fileChooser.setFileFilter(new FileNameExtensionFilter("Archivos de Examen", "dat", "txt"));
+        fileChooser.setFileFilter(new FileNameExtensionFilter("Archivos de Examen", "json", "txt"));
 
         int seleccion = fileChooser.showOpenDialog(this);
 
