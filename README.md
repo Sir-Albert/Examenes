@@ -2,7 +2,7 @@ Ejecutar
 
 ```make build```
 
-En Windows Confiurar lo siguiente:
+En Windows Configurar lo siguiente:
 
 Habilitar la caracteristica Shell Launcher en Windows
 
